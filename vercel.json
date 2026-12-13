@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(data|js|css|img|markers|legend|webfonts)/(.*)",
+      "source": "/(data|js|css|img|markers|fonts|foto)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     }
   ]
