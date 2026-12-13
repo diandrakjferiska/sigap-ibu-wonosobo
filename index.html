@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,width=device-width">
+        <meta name="description" content="SIGAP Ibu Wonosobo: dasbor spasial keandalan akses perempuan usia subur ke puskesmas PONED dan RS PONEK di Kabupaten Wonosobo pada kondisi normal dan skenario longsor.">
+        <link rel="icon" href="img/logo_ugm.png">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css">
+        <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
+        <link rel="stylesheet" href="css/qgis2web.css">
+        <link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/leaflet.photon.css">
+        <link rel="stylesheet" href="css/leaflet-measure.css">
+        <link rel="stylesheet" href="./custom_code/custom.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title>SIGAP Ibu Wonosobo · Akses PONED/PONEK</title>
+<style>
+#map{position:absolute!important;left:0;top:54px;bottom:0;width:calc(100% - 380px)!important;height:auto!important}
+#panel{position:absolute;right:0;top:54px;bottom:0;width:380px;overflow-y:auto;background:#fff;border-left:3px solid #1f3b73;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;padding:14px 16px;box-sizing:border-box}
+#panel h1{font-size:16px;margin:0 0 4px;color:#1f3b73;line-height:1.25}
+#panel h2{font-size:13.5px;margin:10px 0 6px;color:#1f3b73;border-bottom:1px solid #dde3ee;padding-bottom:3px}
+#panel .sub{font-size:11.5px;color:#555;margin-bottom:6px;line-height:1.4}
+.sl{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:6px;margin:5px 0}
+.sl input{width:100%;accent-color:#1f3b73}
+.sl b{font-variant-numeric:tabular-nums;text-align:right}
+.btns button{font-size:11.5px;margin:4px 4px 0 0;padding:4px 8px;border:1px solid #1f3b73;background:#fff;color:#1f3b73;border-radius:3px;cursor:pointer}
+.btns button:hover{background:#1f3b73;color:#fff}
+.lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;margin-top:6px}
+.lg span i{display:inline-block;width:14px;height:10px;margin-right:4px;vertical-align:middle;border:1px solid #999}
+.note{font-size:10.5px;color:#666;margin-top:12px;line-height:1.45}
+
+</style>
+<script src="js/plotly.min.js"></script>
+<style>
+:root{--navy:#0b2f63;--navy2:#123f80;--biru:#3a78c9;--muda:#eaf2fc;--kuning:#f2c230;--teks:#1d2633;--abu:#5b6675;--garis:#dde4ee;--latar:#f5f7fb}
+body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--teks)}
+#map{top:56px!important}
+#panel{top:56px;border-left:1px solid var(--garis);font-family:inherit;padding:16px 16px 20px;background:#fff}
+#panel h1{color:var(--navy);font-size:16px}
+/* header */
+#hdr{position:absolute;left:0;right:0;top:0;height:56px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-sizing:border-box;z-index:2000;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+#hdr .brand{display:flex;align-items:center;gap:10px;color:#fff!important;text-decoration:none}
+#hdr .brand img{height:34px}
+#hdr .brand b{display:block;font-size:14.5px;letter-spacing:.6px}
+#hdr .brand small{display:block;font-size:11px;opacity:.8;font-weight:normal}
+#hdr nav{display:flex;gap:2px}
+#hdr nav a{color:#dfe8f6!important;text-decoration:none;padding:7px 12px;border-radius:6px;font-size:13.5px}
+#hdr nav a:hover{background:rgba(255,255,255,.1);color:#fff!important}
+#hdr nav a.on{background:rgba(255,255,255,.16);color:#fff!important;font-weight:600}
+#burger{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+/* halaman */
+.page{position:absolute;left:0;right:0;top:56px;bottom:0;overflow-y:auto;background:var(--latar);z-index:1500;display:none;color:var(--teks);font-size:15px;line-height:1.65}
+.wrap2{max-width:1120px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--biru);font-weight:700}
+.page h2{font-size:30px;line-height:1.2;color:var(--navy);margin:6px 0 14px}
+.page h3{font-size:19px;color:var(--navy);margin:30px 0 10px}
+.page h4{font-size:15.5px;color:var(--navy);margin:20px 0 6px}
+.page p{margin:0 0 12px}
+.page a{color:var(--biru)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;background:var(--navy);color:#fff!important;text-decoration:none!important;font-weight:600;font-size:14.5px;border:1px solid var(--navy);cursor:pointer}
+.btn:hover{background:var(--navy2)}
+.btn.alt{background:#fff;color:var(--navy)!important;border-color:#c6d1e1}
+.btn.alt:hover{background:var(--muda)}
+/* beranda */
+.hero{background:#fff;border-bottom:1px solid var(--garis)}
+.hero .wrap2{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:44px;padding-bottom:48px}
+.hero h1{font-size:40px;line-height:1.15;color:var(--navy);margin:12px 0 16px;letter-spacing:-.4px}
+.hero .lead{font-size:16.5px;color:var(--abu);max-width:560px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 26px;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+.kpi div{padding:14px 14px 12px 0}
+.kpi div+div{padding-left:16px;border-left:1px solid var(--garis)}
+.kpi b{display:block;font-size:26px;color:var(--navy);line-height:1.1}
+.kpi span{font-size:12.5px;color:var(--abu)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.loc{margin-top:18px;font-size:13px;color:var(--abu);display:flex;align-items:center;gap:6px}
+.hero-fig{margin:0;background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(11,47,99,.08)}
+.hero-fig img{width:100%;height:440px;object-fit:cover;object-position:center;border-radius:8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 4px;font-size:12.5px}
+.chips span{display:inline-flex;align-items:center;gap:6px}
+.chips i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.hero-fig figcaption{font-size:12.5px;color:var(--abu);margin:4px 2px 0}
+.sec{padding:52px 0}
+.sec.putih{background:#fff;border-top:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+.sec-h{max-width:720px;margin-bottom:24px}
+.sec-h p{color:var(--abu)}
+.fcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fc{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:18px 18px 16px}
+.sec.putih .fc{background:var(--latar)}
+.fc b{display:block;font-size:24px;color:var(--navy);line-height:1.2;margin-bottom:6px}
+.fc span{font-size:13.5px;color:var(--abu);line-height:1.5;display:block}
+.fc.merah b{color:#c0392b}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ft{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:20px}
+.ft .ic{width:40px;height:40px;border-radius:10px;background:var(--muda);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.ft .ic svg{width:22px;height:22px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ft h4{margin:0 0 6px}
+.ft p{font-size:14px;color:var(--abu);margin:0}
+.alur{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:a}
+.alur div{counter-increment:a;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:20px 20px 18px;position:relative}
+.alur div:before{content:counter(a);display:flex;width:30px;height:30px;border-radius:50%;background:var(--kuning);color:var(--navy);font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.alur h4{margin:0 0 6px}.alur p{font-size:14px;color:var(--abu);margin:0}
+.foot{background:var(--navy);color:#cfdbee;font-size:13px;padding:30px 0}
+.foot .wrap2{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.foot img{height:44px}
+.foot b{color:#fff}
+.foot a{color:#fff}
+/* artikel (tentang, metodologi, panduan, faq) */
+.art{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;padding-top:36px;padding-bottom:70px}
+.art.single{grid-template-columns:minmax(0,1fr);max-width:900px}
+.art aside{position:sticky;top:20px;align-self:start}
+.box{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:18px 18px 14px;margin-bottom:16px}
+.box h4{margin:0 0 10px}
+.box table{font-size:13px}
+.box td{padding:6px 0;border-bottom:1px solid var(--garis);vertical-align:top}
+.box td:first-child{color:var(--abu);width:96px;padding-right:10px}
+.box img{width:100%;border-radius:6px;border:1px solid var(--garis)}
+.box .cap{font-size:12px;color:var(--abu);margin-top:6px}
+.page table{border-collapse:collapse;width:100%;margin:10px 0 6px;font-size:13.5px;background:#fff;line-height:1.45}
+.page th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-weight:600}
+.page td{border-bottom:1px solid var(--garis);padding:7px 10px;vertical-align:top}
+.page tr:nth-child(even) td{background:#fafbfd}
+.box table td{background:none!important}
+.tnote{font-size:12.5px;color:var(--abu);margin:2px 0 14px}
+.eq{background:#fff;border:1px solid var(--garis);border-left:4px solid var(--kuning);border-radius:6px;padding:10px 14px;font-family:"Cambria Math","Times New Roman",serif;font-size:16px;margin:10px 0 12px;overflow-x:auto}
+.page ul,.page ol{margin:0 0 12px;padding-left:22px}
+.page li{margin-bottom:5px}
+.toc{font-size:13.5px;line-height:1.5}
+.toc a{display:block;padding:5px 0;color:var(--teks);text-decoration:none;border-bottom:1px solid var(--garis)}
+.toc a:hover{color:var(--biru)}
+.step-h{display:flex;align-items:center;gap:10px;margin:34px 0 10px}
+.step-h span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.step-h h3{margin:0}
+.ref{font-size:13px;line-height:1.55;padding-left:28px;text-indent:-28px;margin:0 0 8px;color:#333}
+.callout{background:var(--muda);border:1px solid #cfe0f6;border-radius:10px;padding:12px 16px;font-size:14px;margin:12px 0}
+.figw{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:12px;margin:10px 0 16px}
+.figw img{width:100%;display:block}
+.figw .cap{font-size:12.5px;color:var(--abu);margin-top:8px}
+details.q{background:#fff;border:1px solid var(--garis);border-radius:10px;margin:10px 0;padding:12px 16px}
+details.q summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details.q p{margin:8px 0 2px;font-size:14.5px}
+.gcards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+.gc{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:16px}
+.gc h4{margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.gc p{font-size:14px;color:var(--abu);margin:0}
+.kbd{display:inline-block;border:1px solid #c6d1e1;border-bottom-width:2px;border-radius:4px;padding:0 6px;font-size:12px;background:#fff;color:var(--navy);font-weight:600}
+/* panel dasbor */
+#panel details{border:1px solid var(--garis);border-radius:8px;margin:10px 0;padding:8px 12px;background:#fff}
+#panel details summary{font-weight:600;color:var(--navy);cursor:pointer;font-size:13.5px;padding:2px 0}
+#panel .hint{font-size:11.5px;color:var(--abu);margin:4px 0 6px}
+.srch{display:flex;gap:6px;margin:6px 0 2px}.srch input{flex:1;padding:7px 9px;border:1px solid #c6d1e1;border-radius:6px;font-size:13px}.srch button{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer}
+.btns button{border-radius:6px;border-color:var(--navy);color:var(--navy)}
+.stat div{background:var(--latar);border-left:3px solid var(--navy);border-radius:0 4px 4px 0}
+.stat div b{color:var(--navy)}
+/* tombol sembunyikan panel: ikon kecil */
+#tgl{position:absolute;top:50%;right:380px;transform:translateY(-50%);z-index:1200;width:22px;height:52px;padding:0;background:#fff;color:var(--navy);border:1px solid var(--garis);border-right:0;border-radius:8px 0 0 8px;cursor:pointer;box-shadow:-2px 0 6px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
+#tgl:hover{background:var(--muda)}
+#tgl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+body.nopanel #panel{display:none}body.nopanel #map{width:100%!important}body.nopanel #tgl{right:0}body.nopanel #tgl svg{transform:rotate(180deg)}
+.maplg{background:rgba(255,255,255,.95);padding:9px 11px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.25);font:12px "Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;color:#222}
+.maplg b{display:block;margin-bottom:3px;color:var(--navy)}.maplg i{display:inline-block;width:14px;height:11px;margin-right:6px;vertical-align:middle;border:1px solid #888}.maplg img{width:14px;vertical-align:middle;margin-right:6px}
+.maplg .x{float:right;cursor:pointer;color:#888;margin-left:8px}
+.btnmap{background:#fff;border-radius:6px;box-shadow:0 1px 5px rgba(0,0,0,.3);padding:6px 9px;cursor:pointer;font:600 12.5px "Segoe UI",Roboto,Arial,sans-serif;color:var(--navy)}
+.btnmap:hover{background:var(--muda)}
+.leaflet-tooltip{font:12px "Segoe UI",Roboto,Arial,sans-serif}
+/* tur panduan */
+#tur-blok{position:fixed;inset:0;z-index:3000;display:none}
+#tur-lubang{position:fixed;z-index:3001;border-radius:10px;box-shadow:0 0 0 9999px rgba(8,22,48,.62);outline:3px solid var(--kuning);outline-offset:2px;transition:all .28s ease;pointer-events:none;display:none}
+#tur-kartu{position:fixed;z-index:3002;width:330px;max-width:calc(100vw - 24px);background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.3);padding:18px 18px 14px;display:none;font-size:14px;line-height:1.55;color:var(--teks);transition:top .28s ease,left .28s ease}
+#tur-kartu h5{margin:0 30px 6px 0;font-size:16px;color:var(--navy)}
+#tur-kartu p{margin:0 0 14px;color:#3b4552}
+#tur-kartu .bar{height:4px;background:var(--garis);border-radius:2px;margin:0 0 12px;overflow:hidden}
+#tur-kartu .bar i{display:block;height:100%;background:var(--kuning);transition:width .28s}
+#tur-kartu .nav{display:flex;align-items:center;gap:8px}
+#tur-kartu .nav .n{font-size:12.5px;color:var(--abu);margin-right:auto}
+#tur-kartu button{font:600 13px inherit;border-radius:7px;padding:7px 13px;cursor:pointer;border:1px solid #c6d1e1;background:#fff;color:var(--navy)}
+#tur-kartu button.utama{background:var(--navy);border-color:var(--navy);color:#fff}
+#tur-kartu button:disabled{opacity:.4;cursor:default}
+#tur-kartu .lewati{position:absolute;top:14px;right:14px;border:0;padding:2px 4px;font-weight:600;font-size:12.5px;color:var(--biru);background:none;text-decoration:underline}
+@media (max-width:980px){.hero .wrap2,.art{grid-template-columns:1fr}.art aside{position:static}.fcards{grid-template-columns:repeat(2,1fr)}.feat,.alur{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
+@media (max-width:860px){#hdr nav{display:none;position:absolute;top:56px;right:0;background:var(--navy);flex-direction:column;padding:8px;border-radius:0 0 0 8px}#hdr nav.open{display:flex}#burger{display:block}#map{width:100%!important;bottom:45%!important}#panel{width:100%;top:55%;border-left:none;border-top:3px solid var(--navy)}#tgl{display:none}}
+@media (max-width:600px){.fcards,.feat,.alur,.gcards,.kpi{grid-template-columns:1fr}.kpi div+div{border-left:0;padding-left:0;border-top:1px solid var(--garis)}.hero-fig img{height:300px}.page h2{font-size:24px}.wrap2{padding:0 18px}#hdr .brand small{display:none}}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.stat div{padding:6px 8px;font-size:11.5px;color:#444;line-height:1.4}
+.stat div b{display:block;font-size:15px;margin-bottom:1px}
+.page a:not(.btn){color:var(--biru)!important}
+.foot a{color:#fff!important}
+</style></head>
+    <body>
+        <div id="map">
+        </div>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script>
+        <script src="js/L.Control.Layers.Tree.min.js"></script>
+        <script src="js/leaflet-svg-shape-markers.min.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="js/leaflet.photon.js"></script>
+        <script src="js/leaflet-measure.js"></script>
+        <script src="data/Prioritasdesa_2.js"></script>
+        <script src="data/BatasKabupatenWonosobo_3.js"></script>
+        <script src="data/PuskesmasPONEDdanRSPONEK_4.js"></script>
+        <script>
+        var highlightLayer;
+        function highlightFeature(e) {
+            highlightLayer = e.target;
+
+            if (e.target.feature.geometry.type === 'LineString' || e.target.feature.geometry.type === 'MultiLineString') {
+              highlightLayer.setStyle({
+                color: 'rgba(255, 255, 0, 1.00)',
+              });
+            } else {
+              highlightLayer.setStyle({
+                color: '#00e5ff',
+                weight: 3,
+                fillOpacity: 0.9
+              });
+            }
+        }
+        var map = L.map('map', {
+            zoomControl:false, maxZoom:18, minZoom:9
+        })
+        // hash peta dinonaktifkan agar navigasi halaman berfungsi
+        map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
+        // remove popup's row if "visible-with-data"
+        function removeEmptyRowsFromPopupContent(content, feature) {
+         var tempDiv = document.createElement('div');
+         tempDiv.innerHTML = content;
+         var rows = tempDiv.querySelectorAll('tr');
+         for (var i = 0; i < rows.length; i++) {
+             var td = rows[i].querySelector('td.visible-with-data');
+             var key = td ? td.id : '';
+             if (td && td.classList.contains('visible-with-data') && feature.properties[key] == null) {
+                 rows[i].parentNode.removeChild(rows[i]);
+             }
+         }
+         return tempDiv.innerHTML;
+        }
+        // modify popup if contains media
+        function addClassToPopupIfMedia(content, popup) {
+            var tempDiv = document.createElement('div');
+            tempDiv.innerHTML = content;
+            var imgTd = tempDiv.querySelector('td img');
+            if (imgTd) {
+                var src = imgTd.getAttribute('src');
+                if (/\.(jpg|jpeg|png|gif|bmp|webp|avif)$/i.test(src)) {
+                    popup._contentNode.classList.add('media');
+                    var img = popup._contentNode.querySelector('td img');
+                    if (img) {
+                        // If already loaded (cache), update immediately
+                        if (img.complete && img.naturalHeight > 0) {
+                            popup.update();
+                        } else {
+                            img.addEventListener('load', function() {
+                                popup.update();
+                            });
+                            img.addEventListener('error', function() {
+                                popup.update();
+                            });
+                        }
+                    }
+                } else if (/\.(mp3|wav|ogg|aac)$/i.test(src)) {
+                    var audio = document.createElement('audio');
+                    audio.controls = true;
+                    audio.src = src;
+                    imgTd.parentNode.replaceChild(audio, imgTd);
+                    popup._contentNode.classList.add('media');
+                    setTimeout(function() {
+                        popup.setContent(tempDiv.innerHTML);
+                        popup.update();
+                    }, 10);
+                } else if (/\.(mp4|webm|ogg|mov)$/i.test(src)) {
+                    var video = document.createElement('video');
+                    video.controls = true;
+                    video.src = src;
+                    video.style.width = "400px";
+                    video.style.height = "300px";
+                    video.style.maxHeight = "60vh";
+                    video.style.maxWidth = "60vw";
+                    imgTd.parentNode.replaceChild(video, imgTd);
+                    popup._contentNode.classList.add('media');
+                    // Aggiorna il popup quando il video carica i metadati
+                    video.addEventListener('loadedmetadata', function() {
+                        popup.update();
+                    });
+                    setTimeout(function() {
+                        popup.setContent(tempDiv.innerHTML);
+                        popup.update();
+                    }, 10);
+                } else {
+                    popup._contentNode.classList.remove('media');
+                }
+            } else {
+                popup._contentNode.classList.remove('media');
+            }
+        }
+        var zoomControl = L.control.zoom({
+            position: 'topleft'
+        }).addTo(map);
+        var measureControl = new L.Control.Measure({
+            position: 'topleft',
+            primaryLengthUnit: 'meters',
+            secondaryLengthUnit: 'kilometers',
+            primaryAreaUnit: 'sqmeters',
+            secondaryAreaUnit: 'hectares'
+        });
+        measureControl.addTo(map);
+        document.getElementsByClassName('leaflet-control-measure-toggle')[0].innerHTML = '';
+        document.getElementsByClassName('leaflet-control-measure-toggle')[0].className += ' fas fa-ruler';
+        var bounds_group = new L.featureGroup([]);
+        function setBounds() {
+            if (bounds_group.getLayers().length) {
+                map.fitBounds(bounds_group.getBounds());
+            }
+        }
+        map.createPane('pane_OpenStreetMap_0');
+        map.getPane('pane_OpenStreetMap_0').style.zIndex = 400;
+        var layer_OpenStreetMap_0 = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            pane: 'pane_OpenStreetMap_0',
+            opacity: 1.0,
+            attribution: '',
+            minZoom: 9,
+            maxZoom: 18,
+            minNativeZoom: 0,
+            maxNativeZoom: 19
+        });
+        layer_OpenStreetMap_0;
+        map.addLayer(layer_OpenStreetMap_0);
+        map.createPane('pane_Kelasindeksprioritasraster_1');
+        map.getPane('pane_Kelasindeksprioritasraster_1').style.zIndex = 401;
+        var img_Kelasindeksprioritasraster_1 = 'data/Kelasindeksprioritasraster_1.png';
+        var img_bounds_Kelasindeksprioritasraster_1 = [[-7.639972620056951,109.70302843513488],[-7.1590233328431365,110.10213420952769]];
+        var layer_Kelasindeksprioritasraster_1 = new L.imageOverlay(img_Kelasindeksprioritasraster_1,
+                                              img_bounds_Kelasindeksprioritasraster_1,
+                                              {pane: 'pane_Kelasindeksprioritasraster_1'});
+        bounds_group.addLayer(layer_Kelasindeksprioritasraster_1);
+        function pop_Prioritasdesa_2(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">NAMOBJ</th>\
+                        <td>' + (feature.properties['NAMOBJ'] !== null ? autolinker.link(String(feature.properties['NAMOBJ']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">WADMKC</th>\
+                        <td>' + (feature.properties['WADMKC'] !== null ? autolinker.link(String(feature.properties['WADMKC']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">ip_mean</th>\
+                        <td>' + (feature.properties['ip_mean'] !== null ? autolinker.link(String(feature.properties['ip_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['sw_mean'] !== null ? autolinker.link(String(feature.properties['sw_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['sp_mean'] !== null ? autolinker.link(String(feature.properties['sp_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['sl_mean'] !== null ? autolinker.link(String(feature.properties['sl_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['sj_mean'] !== null ? autolinker.link(String(feature.properties['sj_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ie_mean'] !== null ? autolinker.link(String(feature.properties['ie_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ia_mean'] !== null ? autolinker.link(String(feature.properties['ia_mean']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">pop</th>\
+                        <td>' + (feature.properties['pop'] !== null ? autolinker.link(String(feature.properties['pop']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">waktu_n</th>\
+                        <td>' + (feature.properties['waktu_n'] !== null ? autolinker.link(String(feature.properties['waktu_n']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">waktu_l</th>\
+                        <td>' + (feature.properties['waktu_l'] !== null ? autolinker.link(String(feature.properties['waktu_l']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">tambah_menit</th>\
+                        <td>' + (feature.properties['tambah_menit'] !== null ? autolinker.link(String(feature.properties['tambah_menit']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['persen_n120'] !== null ? autolinker.link(String(feature.properties['persen_n120']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">persen_l120</th>\
+                        <td>' + (feature.properties['persen_l120'] !== null ? autolinker.link(String(feature.properties['persen_l120']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Prioritasdesa_2_0(feature) {
+            if (feature.properties['ip_mean'] >= 1.340865 && feature.properties['ip_mean'] <= 1.651826 ) {
+                return {
+                pane: 'pane_Prioritasdesa_2',
+                opacity: 1,
+                color: 'rgba(255,255,255,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(26,152,80,0.8)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['ip_mean'] >= 1.651826 && feature.properties['ip_mean'] <= 1.869494 ) {
+                return {
+                pane: 'pane_Prioritasdesa_2',
+                opacity: 1,
+                color: 'rgba(255,255,255,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(145,207,96,0.8)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['ip_mean'] >= 1.869494 && feature.properties['ip_mean'] <= 2.121938 ) {
+                return {
+                pane: 'pane_Prioritasdesa_2',
+                opacity: 1,
+                color: 'rgba(255,255,255,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(254,224,139,0.8)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['ip_mean'] >= 2.121938 && feature.properties['ip_mean'] <= 2.417014 ) {
+                return {
+                pane: 'pane_Prioritasdesa_2',
+                opacity: 1,
+                color: 'rgba(255,255,255,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(252,141,89,0.8)',
+                interactive: true,
+            }
+            }
+            if (feature.properties['ip_mean'] >= 2.417014 && feature.properties['ip_mean'] <= 2.889192 ) {
+                return {
+                pane: 'pane_Prioritasdesa_2',
+                opacity: 1,
+                color: 'rgba(255,255,255,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,48,39,0.8)',
+                interactive: true,
+            }
+            }
+        }
+        map.createPane('pane_Prioritasdesa_2');
+        map.getPane('pane_Prioritasdesa_2').style.zIndex = 402;
+        map.getPane('pane_Prioritasdesa_2').style['mix-blend-mode'] = 'normal';
+        var layer_Prioritasdesa_2 = new L.geoJson(json_Prioritasdesa_2, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Prioritasdesa_2',
+            layerName: 'layer_Prioritasdesa_2',
+            pane: 'pane_Prioritasdesa_2',
+            onEachFeature: pop_Prioritasdesa_2,
+            style: style_Prioritasdesa_2_0,
+        });
+        bounds_group.addLayer(layer_Prioritasdesa_2);
+        map.addLayer(layer_Prioritasdesa_2);
+        function pop_BatasKabupatenWonosobo_3(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+        }
+
+        function style_BatasKabupatenWonosobo_3_0() {
+            return {
+                pane: 'pane_BatasKabupatenWonosobo_3',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 3.0, 
+                fillOpacity: 0,
+                interactive: false,
+            }
+        }
+        map.createPane('pane_BatasKabupatenWonosobo_3');
+        map.getPane('pane_BatasKabupatenWonosobo_3').style.zIndex = 403;
+        map.getPane('pane_BatasKabupatenWonosobo_3').style['mix-blend-mode'] = 'normal';
+        var layer_BatasKabupatenWonosobo_3 = new L.geoJson(json_BatasKabupatenWonosobo_3, {
+            attribution: '',
+            interactive: false,
+            dataVar: 'json_BatasKabupatenWonosobo_3',
+            layerName: 'layer_BatasKabupatenWonosobo_3',
+            pane: 'pane_BatasKabupatenWonosobo_3',
+            onEachFeature: pop_BatasKabupatenWonosobo_3,
+            style: style_BatasKabupatenWonosobo_3_0,
+        });
+        bounds_group.addLayer(layer_BatasKabupatenWonosobo_3);
+        map.addLayer(layer_BatasKabupatenWonosobo_3);
+        function pop_PuskesmasPONEDdanRSPONEK_4(feature, layer) {
+            layer.on({
+                mouseout: function(e) {
+                    for (var i in e.target._eventParents) {
+                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
+                            e.target._eventParents[i].resetStyle(e.target);
+                        }
+                    }
+                },
+                mouseover: highlightFeature,
+            });
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['kode'] !== null ? autolinker.link(String(feature.properties['kode']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">nama</th>\
+                        <td>' + (feature.properties['nama'] !== null ? autolinker.link(String(feature.properties['nama']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">jenis</th>\
+                        <td>' + (feature.properties['jenis'] !== null ? autolinker.link(String(feature.properties['jenis']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['lintang'] !== null ? autolinker.link(String(feature.properties['lintang']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['bujur'] !== null ? autolinker.link(String(feature.properties['bujur']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['alamat'] !== null ? autolinker.link(String(feature.properties['alamat']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['tempat_tidur'] !== null ? autolinker.link(String(feature.properties['tempat_tidur']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['dasar_status'] !== null ? autolinker.link(String(feature.properties['dasar_status']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['sumber_koordinat'] !== null ? autolinker.link(String(feature.properties['sumber_koordinat']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['sumber_terdekat'] !== null ? autolinker.link(String(feature.properties['sumber_terdekat']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['selisih_ke_buku_m'] !== null ? autolinker.link(String(feature.properties['selisih_ke_buku_m']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['selisih_ke_situs_m'] !== null ? autolinker.link(String(feature.properties['selisih_ke_situs_m']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_PuskesmasPONEDdanRSPONEK_4_0(feature) {
+            switch(String(feature.properties['jenis'])) {
+                case 'PONED':
+                    return {
+                shape: 'circle',
+                pane: 'pane_PuskesmasPONEDdanRSPONEK_4',
+                radius: 7.0,
+                opacity: 1,
+                color: 'rgba(31,59,115,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,255,255,1.0)',
+                interactive: true,
+            }
+                    break;
+                case 'PONEK':
+                    return {
+                pane: 'pane_PuskesmasPONEDdanRSPONEK_4',
+                shape: 'square',
+                radius: 8.2,
+                opacity: 1,
+                color: 'rgba(255,255,255,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 2.0,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(31,59,115,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_PuskesmasPONEDdanRSPONEK_4');
+        map.getPane('pane_PuskesmasPONEDdanRSPONEK_4').style.zIndex = 404;
+        map.getPane('pane_PuskesmasPONEDdanRSPONEK_4').style['mix-blend-mode'] = 'normal';
+        var layer_PuskesmasPONEDdanRSPONEK_4 = new L.geoJson(json_PuskesmasPONEDdanRSPONEK_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_PuskesmasPONEDdanRSPONEK_4',
+            layerName: 'layer_PuskesmasPONEDdanRSPONEK_4',
+            pane: 'pane_PuskesmasPONEDdanRSPONEK_4',
+            onEachFeature: pop_PuskesmasPONEDdanRSPONEK_4,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                var rs=feature.properties['jenis']==='PONEK'; return L.marker(latlng,{pane:'pane_PuskesmasPONEDdanRSPONEK_4',icon:L.icon({iconUrl:rs?'markers/sym_rs.svg':'markers/sym_pkm.svg',iconSize:rs?[18,18]:[16,16],iconAnchor:rs?[9,9]:[8,8],popupAnchor:[0,-10]})});
+            },
+        });
+        bounds_group.addLayer(layer_PuskesmasPONEDdanRSPONEK_4);
+        map.addLayer(layer_PuskesmasPONEDdanRSPONEK_4);
+        var overlaysTree = [
+            {label: 'Puskesmas PONED dan RS PONEK<br /><table><tr><td style="text-align: center;"><img src="markers/sym_pkm.svg" width="16" height="16" /></td><td>Puskesmas PONED</td></tr><tr><td style="text-align: center;"><img src="markers/sym_rs.svg" width="16" height="16" /></td><td>Rumah sakit PONEK</td></tr></table>', layer: layer_PuskesmasPONEDdanRSPONEK_4},
+            {label: '<img src="legend/BatasKabupatenWonosobo_3.png" /> Batas Kabupaten Wonosobo', layer: layer_BatasKabupatenWonosobo_3},
+            {label: 'Prioritas desa (warna mengikuti bobot di panel)', layer: layer_Prioritasdesa_2},
+            {label: "Kelas indeks prioritas (raster)", layer: layer_Kelasindeksprioritasraster_1},
+            {label: "OpenStreetMap", layer: layer_OpenStreetMap_0, radioGroup: 'bm' },]
+        var lay = L.control.layers.tree(null, overlaysTree,{
+            //namedToggle: true,
+            //selectorBack: false,
+            //closedSymbol: '&#8862; &#x1f5c0;',
+            //openedSymbol: '&#8863; &#x1f5c1;',
+            //collapseAll: 'Collapse all',
+            //expandAll: 'Expand all',
+            collapsed: true, 
+        });
+        lay.addTo(map);
+		document.addEventListener("DOMContentLoaded", function() {
+            // set new Layers List height which considers toggle icon
+            function newLayersListHeight() {
+                var layerScrollbarElement = document.querySelector('.leaflet-control-layers-scrollbar');
+                if (layerScrollbarElement) {
+                    var layersListElement = document.querySelector('.leaflet-control-layers-list');
+                    var originalHeight = layersListElement.style.height 
+                        || window.getComputedStyle(layersListElement).height;
+                    var newHeight = parseFloat(originalHeight) - 50;
+                    layersListElement.style.height = newHeight + 'px';
+                }
+            }
+            var isLayersListExpanded = true;
+            var controlLayersElement = document.querySelector('.leaflet-control-layers');
+            var toggleLayerControl = document.querySelector('.leaflet-control-layers-toggle');
+            // toggle Collapsed/Expanded and apply new Layers List height
+            toggleLayerControl.addEventListener('click', function() {
+                if (isLayersListExpanded) {
+                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
+                } else {
+                    controlLayersElement.classList.add('leaflet-control-layers-expanded');
+                }
+                isLayersListExpanded = !isLayersListExpanded;
+                newLayersListHeight()
+            });	
+			// apply new Layers List height if toggle layerstree
+			if (controlLayersElement) {
+				controlLayersElement.addEventListener('click', function(event) {
+					var toggleLayerHeaderPointer = event.target.closest('.leaflet-layerstree-header-pointer span');
+					if (toggleLayerHeaderPointer) {
+						newLayersListHeight();
+					}
+				});
+			}
+            // Collapsed/Expanded at Start to apply new height
+            setTimeout(function() {
+                toggleLayerControl.click();
+            }, 10);
+            setTimeout(function() {
+                toggleLayerControl.click();
+            }, 10);
+            // Collapsed touch/small screen
+            var isSmallScreen = window.innerWidth < 650;
+            if (isSmallScreen) {
+                setTimeout(function() {
+                    controlLayersElement.classList.remove('leaflet-control-layers-expanded');
+                    isLayersListExpanded = !isLayersListExpanded;
+                }, 500);
+            }  
+        });       
+        setBounds();
+        L.ImageOverlay.include({
+            getBounds: function () {
+                return this._bounds;
+            }
+        });
+        </script>        
+        <script src="./custom_code/custom.js"></script>
+    
+<div id="hdr"><a class="brand" href="#beranda"><img src="img/logo_ugm.png" alt="Logo UGM"><div><b>SIGAP IBU WONOSOBO</b><small>Sistem Informasi Geospasial Akses PONED/PONEK</small></div></a><button id="burger" aria-label="Menu" onclick="document.querySelector('#hdr nav').classList.toggle('open')">&#9776;</button>
+<nav><a href="#beranda">Beranda</a><a href="#dasbor">Dasbor</a><a href="#tentang">Tentang</a><a href="#metodologi">Metodologi</a><a href="#panduan">Panduan</a><a href="#faq">FAQ</a></nav></div>
+
+<!-- ============ BERANDA ============ -->
+<section class="page" id="pg-beranda">
+<div class="hero"><div class="wrap2">
+ <div>
+  <div class="eyebrow">SIGAP Ibu Wonosobo · WebGIS Magister Teknik Geomatika UGM</div>
+  <h1>Keandalan Akses ke Layanan PONED dan PONEK di Kabupaten Wonosobo</h1>
+  <p class="lead">Dasbor spasial untuk melihat seberapa cepat perempuan usia subur menjangkau puskesmas PONED dan rumah sakit PONEK, seberapa besar akses itu menurun ketika ruas jalan di zona bahaya longsor tertutup, dan desa mana yang perlu diprioritaskan.</p>
+  <div class="kpi"><div><b>265</b><span>desa/kelurahan</span></div><div><b>229.478</b><span>perempuan usia subur (15–49 tahun)</span></div><div><b>8 + 2</b><span>puskesmas PONED + RS PONEK</span></div></div>
+  <div class="cta"><a class="btn" href="#dasbor">Buka dasbor <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn alt" href="#metodologi">Baca metodologi</a></div>
+  <div class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5b6675" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Kabupaten Wonosobo, Provinsi Jawa Tengah · 15 kecamatan · 1.011 km²</div>
+ </div>
+ <figure class="hero-fig"><img src="img/pratinjau_desa.jpg" alt="Peta prioritas desa Kabupaten Wonosobo">
+  <div class="chips"><span><i style="background:#1a9850"></i>Sangat rendah</span><span><i style="background:#91cf60"></i>Rendah</span><span><i style="background:#fee08b"></i>Sedang</span><span><i style="background:#fc8d59"></i>Tinggi</span><span><i style="background:#d73027"></i>Sangat tinggi</span></div>
+  <figcaption>Rerata indeks prioritas desa dengan bobot AHP (lima kelas <i>natural breaks</i>). Di dasbor, bobot dapat diubah sendiri.</figcaption></figure>
+</div></div>
+
+<div class="sec"><div class="wrap2">
+ <div class="sec-h"><div class="eyebrow">Temuan utama</div><h2>Layanan dasar terjangkau, rujukan ke RS PONEK paling rentan</h2><p>Perbandingan kondisi normal dengan skenario ketika seluruh ruas jalan di zona bahaya longsor tinggi tidak dapat dilalui kendaraan.</p></div>
+ <div class="fcards">
+  <div class="fc"><b>83,7% → 72,9%</b><span>WUS yang mencapai PONED/PONEK terdekat dalam 30 menit (normal → longsor)</span></div>
+  <div class="fc"><b>79,9% → 69,1%</b><span>WUS yang mencapai RS PONEK dalam 60 menit (normal → longsor)</span></div>
+  <div class="fc"><b>37,0 → 47,2 mnt</b><span>rerata waktu tempuh berbobot WUS ke RS PONEK (normal → longsor)</span></div>
+  <div class="fc merah"><b>24 desa</b><span>berprioritas sangat tinggi, dihuni 17.928 WUS</span></div>
+ </div>
+</div></div>
+
+<div class="sec putih"><div class="wrap2">
+ <div class="sec-h"><div class="eyebrow">Fitur dasbor</div><h2>Apa yang bisa dilakukan di dasbor</h2><p>Saat pertama kali dibuka, dasbor menampilkan tur singkat yang menyorot setiap fitur. Tur dapat diulang kapan saja melalui tombol <b>? Tur</b> di peta.</p></div>
+ <div class="feat">
+  <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div><h4>Peta prioritas desa</h4><p>Warna 265 desa menunjukkan kelas indeks prioritas, dari sangat rendah hingga sangat tinggi.</p></div>
+  <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg></div><h4>Rincian setiap desa</h4><p>Klik desa untuk melihat jumlah WUS, waktu tempuh normal dan saat longsor, serta skor tiap parameter.</p></div>
+  <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h4>Bobot yang dapat diubah</h4><p>Geser bobot empat parameter atau pilih skema siap pakai; warna dan peringkat desa langsung diperbarui.</p></div>
+  <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16h3M8 12h7M8 8h10"/></svg></div><h4>Sepuluh desa teratas</h4><p>Grafik peringkat yang dapat diklik untuk langsung memperbesar peta ke desa tersebut.</p></div>
+  <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M6 17c3-1 4-9 7-10s4 0 6 0"/></svg></div><h4>Kurva cakupan WUS</h4><p>Persentase WUS yang terjangkau menurut waktu tempuh, pada kondisi normal dan skenario longsor.</p></div>
+  <div class="ft"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></div><h4>Pencarian desa</h4><p>Ketik nama desa untuk langsung menuju lokasinya beserta rinciannya.</p></div>
+ </div>
+</div></div>
+
+<div class="sec"><div class="wrap2">
+ <div class="sec-h"><div class="eyebrow">Alur analisis</div><h2>Tiga tahap utama</h2></div>
+ <div class="alur">
+  <div><h4>Waktu tempuh normal</h4><p>Permukaan friksi 30 m dari kecepatan rencana jalan dan kecepatan jalan kaki menurut lereng (fungsi Tobler), lalu waktu kumulatif dihitung dengan <i>r.cost</i>.</p></div>
+  <div><h4>Skenario longsor</h4><p>Ruas jalan di zona bahaya longsor tinggi InaRISK (indeks &gt; 0,666) dianggap tertutup bagi kendaraan dan hanya dapat dilalui dengan berjalan kaki.</p></div>
+  <div><h4>Indeks prioritas</h4><p>Waktu tempuh, kepadatan WUS, bahaya longsor, dan kerapatan jalan digabung dengan <i>weighted overlay</i> AHP (CR = 0,005), lalu dirata-ratakan per desa.</p></div>
+ </div>
+ <p style="margin-top:18px"><a href="#metodologi">Lihat metodologi lengkap →</a></p>
+</div></div>
+
+<div class="foot"><div class="wrap2">
+ <div style="display:flex;gap:14px;align-items:center"><img src="img/logo_ugm.png" alt="Logo UGM"><div><b>SIGAP Ibu Wonosobo</b><br>Diandra Keisya Jihan Feriska (26/589498/PTK/17376)<br>Program Studi Magister Teknik Geomatika, Departemen Teknik Geodesi<br>Fakultas Teknik, Universitas Gadjah Mada, 2026</div></div>
+ <div style="max-width:420px">Data: RBI 1:25.000 dan DEMNAS (BIG), indeks bahaya longsor InaRISK (BNPB), WorldPop 2023, lokasi PONED/PONEK Dinas Kesehatan Provinsi Jawa Tengah. Peta dasar © OpenStreetMap contributors.</div>
+</div></div>
+</section>
+
+<!-- ============ TENTANG ============ -->
+<section class="page" id="pg-tentang"><div class="wrap2 art">
+<div>
+ <div class="eyebrow">Tentang</div>
+ <h2>Tentang SIGAP Ibu Wonosobo</h2>
+ <p><b>SIGAP Ibu Wonosobo</b> (<b>S</b>istem <b>I</b>nformasi <b>G</b>eospasial <b>A</b>kses <b>P</b>ONED/PONEK) adalah peta web interaktif yang menyajikan hasil penelitian tentang keandalan akses perempuan usia subur (WUS) ke puskesmas PONED dan rumah sakit PONEK di Kabupaten Wonosobo, baik pada kondisi normal maupun pada skenario penutupan jalan akibat longsor.</p>
+
+ <h3>Latar belakang</h3>
+ <p>Banyak kematian ibu dan bayi baru lahir dapat dicegah apabila perempuan yang mengalami komplikasi tiba di fasilitas kegawatdaruratan tepat waktu. Model tiga keterlambatan menempatkan keterlambatan mencapai fasilitas sebagai salah satu penyebab utama kematian maternal, di samping keterlambatan memutuskan mencari pertolongan dan keterlambatan memperoleh penanganan (Thaddeus &amp; Maine, 1994). Di Indonesia, layanan kegawatdaruratan maternal-neonatal diselenggarakan secara berjenjang melalui puskesmas mampu Pelayanan Obstetri Neonatal Emergensi Dasar (PONED) dan rumah sakit Pelayanan Obstetri Neonatal Emergensi Komprehensif (PONEK) (Kementerian Kesehatan RI, 2013, 2025).</p>
+ <p>Kabupaten Wonosobo merupakan wilayah pegunungan dengan ketinggian 126–3.312 m di atas permukaan laut berdasarkan DEMNAS, mencakup Dataran Tinggi Dieng serta lereng Gunung Sindoro dan Sumbing. Pada tahun 2024, kabupaten ini mencatat sebelas kematian ibu atau 118 per 100.000 kelahiran hidup (Dinas Kesehatan Kabupaten Wonosobo, 2025). Pada tahun yang sama, longsor menjadi bencana yang paling sering terjadi, yaitu 190 kejadian atau 62% dari seluruh kejadian bencana (Amaliya dkk., 2026).</p>
+ <p>Kajian nasional menunjukkan bahwa 94,5% perempuan usia reproduksi di Indonesia tinggal dalam jangkauan dua jam dari rumah sakit dengan layanan obstetri darurat (Tjokroprawiro dkk., 2024). Angka agregat seperti ini belum memperlihatkan variasi akses di tingkat desa, terutama di kabupaten bergunung yang jaringan jalannya didominasi jalan lokal dan lingkungan serta terancam longsor. SIGAP Ibu Wonosobo dibuat untuk memperlihatkan variasi tersebut secara spasial dan membantu menentukan desa yang perlu diprioritaskan.</p>
+
+ <h3>Pertanyaan penelitian</h3>
+ <ol>
+  <li>Bagaimana sebaran waktu tempuh WUS ke puskesmas PONED dan RS PONEK terdekat di Kabupaten Wonosobo pada kondisi normal?</li>
+  <li>Seberapa besar perubahan waktu tempuh dan cakupan WUS apabila ruas jalan di zona bahaya longsor tinggi tidak dapat dilalui kendaraan?</li>
+  <li>Desa mana yang perlu diprioritaskan berdasarkan gabungan waktu tempuh, kepadatan WUS, bahaya longsor, dan kerapatan jalan, serta seberapa stabil prioritas tersebut terhadap perubahan bobot?</li>
+ </ol>
+
+ <h3>Tujuan</h3>
+ <ol>
+  <li>Memodelkan waktu tempuh WUS ke fasilitas PONED/PONEK terdekat dan ke RS PONEK pada kondisi normal menggunakan permukaan friksi yang mempertimbangkan kelas jalan dan kemiringan lereng.</li>
+  <li>Mengukur tambahan waktu tempuh dan penurunan cakupan WUS pada skenario penutupan jalan di zona bahaya longsor tinggi.</li>
+  <li>Menyusun indeks prioritas tingkat desa dengan <i>weighted overlay</i> AHP, menguji sensitivitasnya terhadap skema bobot lain, dan menyajikannya dalam peta cetak serta peta web interaktif.</li>
+ </ol>
+
+ <h3>Wilayah kajian</h3>
+ <p>Kabupaten Wonosobo, Provinsi Jawa Tengah, terdiri atas lima belas kecamatan dan 265 desa/kelurahan dengan luas 1.011,18 km² berdasarkan batas RBI. Wilayah analisis diperluas dengan <i>buffer</i> 3 km dari batas kabupaten agar ruas jalan di perbatasan tetap dapat dilalui dalam pemodelan. Fasilitas yang dianalisis adalah delapan puskesmas PONED dan dua RS PONEK; keduanya berada di sekitar pusat kota.</p>
+
+ <h3>Siapa yang dapat memakai dasbor ini</h3>
+ <p>Dasbor dirancang agar pengguna seperti dinas kesehatan atau Badan Penanggulangan Bencana Daerah (BPBD) dapat menguji sendiri prioritas desa menurut pertimbangan kebijakan masing-masing, yaitu dengan mengubah bobot keempat parameter. Bagi mahasiswa dan peneliti, dasbor ini memperlihatkan bagaimana analisis <i>cost-distance</i> dan <i>weighted overlay</i> diterapkan pada persoalan akses layanan kesehatan.</p>
+
+ <h3>Batasan</h3>
+ <ul>
+  <li>Hanya fasilitas di Kabupaten Wonosobo yang diperhitungkan, sehingga waktu tempuh di desa perbatasan berpotensi lebih panjang daripada kenyataan.</li>
+  <li>Skenario longsor bersifat hipotetis dan konservatif: semua ruas jalan yang melintasi sel bahaya tinggi dianggap tertutup bagi kendaraan. Skenario ini bukan simulasi kejadian longsor tertentu.</li>
+  <li>Kecepatan kendaraan mengikuti kecepatan rencana jalan, sehingga hambatan lalu lintas, kualitas permukaan jalan, dan ketersediaan kendaraan tidak dimodelkan.</li>
+ </ul>
+
+ <h3>Rujukan</h3>
+ <p class="ref">Amaliya, M., Astuti, E. D., &amp; Mahmudati, R. (2026). Comparative analysis of Random Forest, SVM-RBF, and XGBoost with SHAP interpretation for Google Earth Engine-based landslide susceptibility classification in Wonosobo Regency. <i>Jurnal INSTEK (Informatika Sains dan Teknologi), 11</i>(2), 375–388. https://doi.org/10.24252/instek.v11i2.68406</p>
+ <p class="ref">Dinas Kesehatan Kabupaten Wonosobo. (2025). <i>Profil kesehatan Kabupaten Wonosobo tahun 2024</i>. Dinas Kesehatan Kabupaten Wonosobo.</p>
+ <p class="ref">Kementerian Kesehatan RI. (2013). <i>Pedoman penyelenggaraan puskesmas mampu PONED</i>. Kementerian Kesehatan RI.</p>
+ <p class="ref">Kementerian Kesehatan RI. (2025). <i>Keputusan Menteri Kesehatan Republik Indonesia Nomor HK.01.07/MENKES/560/2025 tentang Pedoman Penyelenggaraan Pelayanan Obstetri Neonatal Emergensi Komprehensif di Rumah Sakit</i>. Kementerian Kesehatan RI.</p>
+ <p class="ref">Thaddeus, S., &amp; Maine, D. (1994). Too far to walk: Maternal mortality in context. <i>Social Science &amp; Medicine, 38</i>(8), 1091–1110. https://doi.org/10.1016/0277-9536(94)90226-7</p>
+ <p class="ref">Tjokroprawiro, B. A., Sulistya, H. A., Muharram, F. R., Ulhaq, R. A., Izza, A., Prasetyo, B., Novitasari, K., Wiweko, B., Habibie, P. H., Lukmana, A. A. I., &amp; Asari, M. M. H. (2024). Geospatial access to emergency obstetric surgery in Indonesia: Is travel time for access too long? <i>Annals of Global Health, 90</i>(1), 82. https://doi.org/10.5334/aogh.4598</p>
+ <p style="margin-top:22px"><a class="btn" href="#dasbor">Buka dasbor</a></p>
+</div>
+<aside>
+ <div class="box"><h4>Informasi penelitian</h4><table>
+  <tr><td>Judul</td><td>Keandalan Akses ke Puskesmas PONED dan Rumah Sakit PONEK di Kabupaten Wonosobo pada Skenario Penutupan Jalan akibat Longsor: Analisis Raster <i>Cost-Distance</i> dan <i>Weighted Overlay</i> AHP</td></tr>
+  <tr><td>Penyusun</td><td>Diandra Keisya Jihan Feriska</td></tr>
+  <tr><td>NIM</td><td>26/589498/PTK/17376</td></tr>
+  <tr><td>Program studi</td><td>Magister Teknik Geomatika</td></tr>
+  <tr><td>Departemen</td><td>Teknik Geodesi, Fakultas Teknik, Universitas Gadjah Mada</td></tr>
+  <tr><td>Mata kuliah</td><td>Praktikum Sistem Informasi Geospasial</td></tr>
+  <tr><td>Tahun</td><td>2026</td></tr></table></div>
+ <div class="box"><h4>Lokasi penelitian</h4><img src="img/peta_lokasi.jpg" alt="Peta lokasi penelitian"><div class="cap">Peta lokasi penelitian dan sebaran puskesmas PONED dan RS PONEK.</div></div>
+ <div class="box"><h4>Fasilitas yang dianalisis</h4>
+  <p style="font-size:13px;margin:0 0 6px"><img src="markers/sym_pkm.svg" width="14" style="vertical-align:-2px;border:0"> <b>Puskesmas PONED (8)</b><br>Kaliwiro, Kejajar I, Kepil II, Sapuran, Selomerto, Sukoharjo I, Wadaslintang I, Watumalang</p>
+  <p style="font-size:13px;margin:0"><img src="markers/sym_rs.svg" width="14" style="vertical-align:-2px;border:0"> <b>RS PONEK (2)</b><br>RSUD KRT Setjonegoro, RS AISs Wonosobo</p></div>
+</aside>
+</div></section>
+
+<!-- ============ METODOLOGI ============ -->
+<section class="page" id="pg-metodologi"><div class="wrap2 art">
+<div>
+ <div class="eyebrow">Metodologi</div>
+ <h2>Metodologi penelitian</h2>
+ <p>Seluruh pengolahan dilakukan di QGIS 3.40 LTR beserta algoritma GRASS GIS di <i>Processing Toolbox</i>. Semua lapisan memakai sistem koordinat UTM zona 49S, datum WGS 1984 (EPSG:32749), dan seluruh raster diselaraskan ke grid acuan 30 m berukuran 1.464 × 1.769 sel.</p>
+ <div class="figw" id="m-alir"><img src="img/diagram_alir.png" alt="Diagram alir penelitian"><div class="cap">Diagram alir penelitian: alur basis data dan vektor, alur terrain dan friksi, serta alur populasi dan bahaya bertemu pada pemodelan waktu tempuh dan <i>weighted overlay</i>.</div></div>
+
+ <div class="step-h" id="m-data"><span>1</span><h3>Data</h3></div>
+ <table><tr><th>Data</th><th>Sumber</th><th>Format dan resolusi</th><th>Kegunaan</th></tr>
+  <tr><td>Rupa Bumi Indonesia 1:25.000 (jalan, batas administrasi, badan air) tujuh kabupaten</td><td>Badan Informasi Geospasial (2022)</td><td>File geodatabase, vektor</td><td>Jaringan jalan, batas desa, penghalang badan air</td></tr>
+  <tr><td>DEMNAS (7 lembar)</td><td>Badan Informasi Geospasial</td><td>GeoTIFF, 0,27 detik busur</td><td>Lereng, <i>hillshade</i>, kecepatan jalan kaki</td></tr>
+  <tr><td>Indeks bahaya tanah longsor</td><td>InaRISK, BNPB</td><td>GeoTIFF, 30 m, indeks 0–1</td><td>Skenario penutupan jalan dan parameter bahaya</td></tr>
+  <tr><td>WorldPop Age and Sex Structures 2023 (R2024B), perempuan 15–49 tahun</td><td>WorldPop (Pezzulo dkk., 2017)</td><td>GeoTIFF, 100 m</td><td>Sebaran WUS</td></tr>
+  <tr><td>Lokasi dan status puskesmas PONED dan RS PONEK</td><td>Dinas Kesehatan Provinsi Jawa Tengah (t.t., 2026)</td><td>Tabel koordinat</td><td>Titik awal pemodelan waktu tempuh</td></tr>
+  <tr><td>Kecepatan rencana jalan</td><td>PP No. 34 Tahun 2006</td><td>Peraturan</td><td>Kecepatan per fungsi jalan</td></tr></table>
+ <p class="tnote">Koordinat fasilitas diverifikasi ulang secara manual karena koordinat Puskesmas Sukoharjo I pada Buku Data Dasar bergeser sekitar 7,7 km dan koordinat Puskesmas Kepil II pada portal bergeser sekitar 4 km dari lokasi fasilitas.</p>
+
+ <div class="step-h" id="m-bd"><span>2</span><h3>Basis data, metadata, dan uji topologi</h3></div>
+ <p>Seluruh lapisan disimpan dalam satu GeoPackage. Lapisan RBI dibersihkan dari nilai Z/M (<i>Drop M/Z values</i>), dipilih (<i>Extract by expression</i>), dan diproyeksikan ulang (<i>Reproject layer</i>). Tabel fasilitas diubah menjadi titik (<i>Create points layer from table</i>), lalu atributnya disesuaikan dengan Katalog Unsur Geografi Indonesia (KUGI) melalui <i>Refactor fields</i>, yaitu kelas Puskesmas (GI01060080) dan Rumah Sakit (GI01060100). Metadata setiap lapisan utama diisi melalui <i>Layer Properties</i> bagian <i>Metadata</i>.</p>
+ <table><tr><th>Pemeriksaan topologi</th><th>Desa (265 fitur)</th><th>Jalan (6.761 ruas)</th></tr>
+  <tr><td>Geometri tidak valid (<i>Check validity</i>, GEOS)</td><td>0</td><td>0</td></tr>
+  <tr><td>Geometri ganda (<i>Delete duplicate geometries</i>)</td><td>0</td><td>0</td></tr>
+  <tr><td>Tumpang-tindih antardesa (<i>must not overlap</i>)</td><td>0 pasang</td><td>–</td></tr>
+  <tr><td>Celah antardesa (<i>must not have gaps</i>)</td><td>1,2 m²</td><td>–</td></tr>
+  <tr><td>Ujung ruas tidak bersambung (<i>must not have dangles</i>)</td><td>–</td><td>2.567 (595 berjarak &lt; 30 m)</td></tr></table>
+ <p class="tnote">Aturan <i>must not overlap</i>, <i>must not have gaps</i>, dan <i>must not have dangles</i> diperiksa dengan <i>plugin</i> Topology Checker; ujung ruas yang terpotong batas <i>buffer</i> dikecualikan. Celah dan <i>dangle</i> berjarak kurang dari 30 m tidak memutus konektivitas pada pemodelan raster 30 m.</p>
+
+ <div class="step-h" id="m-vektor"><span>3</span><h3>Operasi vektor</h3></div>
+ <ol>
+  <li><i>Buffer</i> 3 km yang di-<i>dissolve</i> dari batas kabupaten sebagai wilayah analisis.</li>
+  <li><i>Clip</i> ruas jalan tiap kabupaten dengan irisan poligon kabupaten tersebut dan <i>buffer</i>.</li>
+  <li><i>Merge vector layers</i> untuk menggabungkan ruas dari Wonosobo, Banjarnegara, Batang, Kendal, Magelang, Purworejo, dan Temanggung; bagian Kebumen diambil dari RBI Wonosobo.</li>
+  <li><i>Intersection</i> ruas jalan dengan zona bahaya longsor tinggi untuk menghitung panjang ruas rawan.</li>
+  <li><i>Dissolve</i> berdasarkan kelas jalan.</li>
+  <li><i>Join attributes by location</i> dan <i>Join attributes by field value</i> untuk menautkan titik WUS dan tabel ringkasan ke poligon desa.</li>
+ </ol>
+
+ <div class="step-h" id="m-terrain"><span>4</span><h3>Analisis terrain dan kecepatan jalan kaki</h3></div>
+ <p>Tujuh lembar DEMNAS digabung dengan <i>Build virtual raster</i>, lalu diresampling ke grid 30 m dengan <i>Warp (reproject)</i> metode rerata. Celah seluas 3,0 km² di tepi timur laut <i>buffer</i> diisi dengan interpolasi dari sel di sekitarnya menggunakan <i>Fill NoData</i> (GDAL). Kemiringan lereng dihitung dalam derajat dengan <i>Slope</i> (<i>Raster terrain analysis</i>) lalu diubah menjadi persen (100 · tan θ) dengan <i>Raster calculator</i>, sedangkan <i>Hillshade</i> dibuat untuk interpretasi relief. Kecepatan jalan kaki V (km/jam) dihitung dengan fungsi Tobler (Tobler, 1993):</p>
+ <div class="eq">V = 6 · exp(−3,5 · |S + 0,05|)</div>
+ <p>dengan S adalah gradien lereng (S = s/100, s dalam persen). Karena raster lereng tidak memiliki arah dan <i>r.cost</i> bersifat isotropik, gradien diperlakukan selalu menanjak. Asumsi ini konservatif: kecepatan pada lahan datar 5,04 km/jam dan turun menjadi 2,1 km/jam pada lereng 25%.</p>
+
+ <div class="step-h" id="m-friksi"><span>5</span><h3>Permukaan friksi dan waktu tempuh</h3></div>
+ <table><tr><th>Kelas jalan (RBI)</th><th>Kriteria atribut</th><th>Kecepatan (km/jam)</th><th>Panjang dalam <i>buffer</i> (km)</th></tr>
+  <tr><td>Arteri</td><td>FGSRJL = 1</td><td>60</td><td>0</td></tr>
+  <tr><td>Kolektor</td><td>FGSRJL = 2 atau REMARK = Jalan Kolektor</td><td>40</td><td>122,5</td></tr>
+  <tr><td>Lokal</td><td>REMARK = Jalan Lokal</td><td>20</td><td>578,6</td></tr>
+  <tr><td>Lingkungan</td><td>REMARK = Jalan Lain</td><td>15</td><td>2.461,2</td></tr>
+  <tr><td>Setapak dan tanpa jalan</td><td>lainnya</td><td>fungsi Tobler</td><td>–</td></tr></table>
+ <p class="tnote">Kecepatan mengacu pada kecepatan rencana paling rendah sistem jaringan jalan primer dalam PP No. 34 Tahun 2006 Pasal 13–16.</p>
+ <p>Ruas jalan per kelas dirasterisasi dengan <i>Rasterize (vector to raster)</i> dengan nilai awal 0, NoData −9999, dan parameter tambahan <code>-at</code> pada <i>Additional command-line parameters</i> (setiap sel yang tersentuh ruas ikut terisi), lalu digabung dengan nilai maksimum. NoData perlu diisi karena pada QGIS 3.40 keluaran tanpa isian NoData menjadikan nilai 0 sebagai NoData, sehingga sel tanpa jalan hilang dari perhitungan. Sel lain memakai kecepatan Tobler dengan batas bawah 0,1 km/jam. Friksi setiap sel adalah waktu untuk melintasi 30 m:</p>
+ <div class="eq">F = 60 · d / V = 1,8 / V &nbsp;(menit per sel; d = 0,03 km)</div>
+ <p>Sel badan air yang tidak dilalui jalan diberi friksi 9.999 menit sebagai penghalang. Waktu tempuh kumulatif dihitung dengan <i>r.cost</i> dari penyedia GRASS GIS, dengan seluruh fasilitas sebagai <i>Start points</i> dan opsi <i>Use the 'Knight's move'</i>; keluaran <i>Cost allocation map</i> (raster fasilitas terdekat bagi setiap sel) dipakai untuk menentukan wilayah layanan. Pemodelan diulang dengan titik awal hanya RS PONEK.</p>
+
+ <div class="step-h" id="m-longsor"><span>6</span><h3>Skenario penutupan jalan akibat longsor</h3></div>
+ <p>Indeks bahaya InaRISK yang bernilai NoData diisi nol (<i>Fill NoData cells</i>) lalu diresampling bilinear ke grid 30 m. Sel dengan indeks &gt; 0,666 dikelompokkan sebagai bahaya tinggi mengikuti pembagian kelas BNPB (Badan Nasional Penanggulangan Bencana, 2012). Sel jalan pada zona tersebut diberi friksi jalan kaki, sehingga ruasnya dianggap tertutup bagi kendaraan tetapi tetap dapat dilalui dengan berjalan kaki. Tambahan waktu dihitung dengan <i>Raster calculator</i> sebagai waktu skenario longsor dikurangi waktu normal.</p>
+
+ <div class="step-h" id="m-wus"><span>7</span><h3>Data perempuan usia subur (WUS)</h3></div>
+ <p>Tujuh raster WorldPop perempuan kelompok umur 15–19 hingga 45–49 tahun dipotong (<i>Clip raster by mask layer</i>) dan dijumlahkan (<i>Raster calculator</i>), lalu diubah menjadi titik (<i>Raster pixels to points</i>). Hasilnya 56.308 titik dengan total 229.478 WUS. Nilai waktu tempuh, fasilitas terdekat, dan indeks diambil ke setiap titik dengan <i>Sample raster values</i>. Sebanyak 355 titik (363 WUS atau 0,16%) yang jatuh pada sel badan air dikeluarkan, sehingga cakupan dihitung terhadap 229.114 WUS. Persentase WUS terjangkau pada setiap ambang dihitung dengan <i>Select by expression</i> (waktu tempuh tidak melebihi ambang) dan <i>Basic statistics for fields</i>.</p>
+
+ <div class="step-h" id="m-reklas"><span>8</span><h3>Reklasifikasi parameter</h3></div>
+ <p>Empat parameter direklasifikasi ke skor 1–5 dengan <i>Reclassify by table</i>; skor 5 berarti prioritas paling tinggi. Kepadatan WUS dihitung dalam jiwa per km², sedangkan kerapatan jalan dihitung dengan <i>Line density</i> berjari-jari 1 km. Batas kelas kedua parameter tersebut ditentukan dengan kuantil ke-20, 40, 60, dan 80 dari sel bernilai lebih dari nol. Opsi <i>Range boundaries</i> diatur <i>min &lt;= value &lt; max</i>, sehingga nilai yang tepat berada pada batas kelas masuk ke kelas di atasnya.</p>
+ <table><tr><th>Parameter</th><th>Skor 1</th><th>Skor 2</th><th>Skor 3</th><th>Skor 4</th><th>Skor 5</th></tr>
+  <tr><td>Waktu tempuh normal (menit)</td><td>&lt; 30</td><td>30–60</td><td>60–90</td><td>90–120</td><td>≥ 120</td></tr>
+  <tr><td>Kepadatan WUS (jiwa/km²)</td><td>&lt; 16</td><td>16–84</td><td>84–260</td><td>260–636</td><td>≥ 636</td></tr>
+  <tr><td>Indeks bahaya longsor</td><td>&lt; 0,333</td><td>–</td><td>0,333–0,666</td><td>–</td><td>≥ 0,666</td></tr>
+  <tr><td>Kerapatan jalan (km/km²)</td><td>≥ 3,31</td><td>2,43–3,31</td><td>1,75–2,43</td><td>1,04–1,75</td><td>&lt; 1,04</td></tr></table>
+ <p class="tnote">Rentang a–b berarti a ≤ nilai &lt; b. Sel tanpa WUS diberi skor 1, sedangkan sel tanpa jalan dalam radius 1 km diberi skor 5.</p>
+
+ <div class="step-h" id="m-ahp"><span>9</span><h3>Pembobotan AHP</h3></div>
+ <p>Bobot ditentukan dengan matriks perbandingan berpasangan AHP (Saaty, 2008). Waktu tempuh diberi kepentingan tertinggi karena merupakan ukuran langsung keterlambatan mencapai fasilitas, diikuti kepadatan WUS (jumlah penduduk terdampak), bahaya longsor (keandalan rute), dan kerapatan jalan (ketersediaan rute alternatif).</p>
+ <table><tr><th>Kriteria</th><th>Waktu tempuh</th><th>Kepadatan WUS</th><th>Bahaya longsor</th><th>Kerapatan jalan</th><th>Bobot</th></tr>
+  <tr><td>Waktu tempuh</td><td>1</td><td>2</td><td>3</td><td>5</td><td><b>0,483</b></td></tr>
+  <tr><td>Kepadatan WUS</td><td>1/2</td><td>1</td><td>2</td><td>3</td><td><b>0,272</b></td></tr>
+  <tr><td>Bahaya longsor</td><td>1/3</td><td>1/2</td><td>1</td><td>2</td><td><b>0,157</b></td></tr>
+  <tr><td>Kerapatan jalan</td><td>1/5</td><td>1/3</td><td>1/2</td><td>1</td><td><b>0,088</b></td></tr></table>
+ <div class="eq">CI = (λ<sub>maks</sub> − n) / (n − 1); &nbsp; CR = CI / RI</div>
+ <p class="tnote">λ<sub>maks</sub> = 4,015; CI = 0,005; RI (n = 4) = 0,90; CR = 0,005 (&lt; 0,10, konsisten).</p>
+
+ <div class="step-h" id="m-overlay"><span>10</span><h3><i>Weighted overlay</i> dan indeks prioritas</h3></div>
+ <div class="eq">IP = 0,483·S<sub>waktu</sub> + 0,272·S<sub>WUS</sub> + 0,157·S<sub>longsor</sub> + 0,088·S<sub>jalan</sub></div>
+ <p>Raster indeks prioritas (IP) dihitung dengan <i>Raster calculator</i> dan dibagi menjadi lima kelas interval sama dari nilai minimum hingga maksimum. Indeks berkisar 1,00–4,18 dengan rerata 2,03.</p>
+
+ <div class="step-h" id="m-desa"><span>11</span><h3>Agregasi desa dan uji sensitivitas</h3></div>
+ <p>Rerata indeks dan skor setiap parameter per desa dihitung dengan <i>Zonal statistics</i>. Untuk ringkasan berbasis penduduk, kode desa ditautkan ke setiap titik WUS dengan <i>Join attributes by location</i>, hasil kali WUS dan waktu tempuh dihitung dengan <i>Field calculator</i>, lalu keduanya dijumlahkan per desa dengan <i>Statistics by categories</i>; rerata berbobot WUS adalah jumlah hasil kali dibagi jumlah WUS. Pada peta cetak, indeks desa dikelompokkan menjadi lima kelas dengan mode <i>Natural Breaks (Jenks)</i> pada simbologi <i>Graduated</i>.</p>
+ <p>Uji sensitivitas memakai dua skema pembanding, yaitu bobot sama rata (0,25 untuk setiap parameter) dan bobot yang diadaptasi dari Anggraini dan Pratama (2025): waktu tempuh 0,329, kepadatan WUS 0,139, bahaya longsor 0,368, dan kerapatan jalan 0,164. Kemiripan peringkat desa diukur dengan korelasi peringkat Spearman dan jumlah desa yang sama di antara 20 desa teratas. Peringkat dibuat dengan <i>Add autoincremental field</i> (diurutkan menurun berdasarkan indeks); karena tidak ada nilai indeks yang sama, ρ dihitung dengan <i>Field calculator</i> dan <i>Basic statistics for fields</i>:</p>
+ <div class="eq">ρ = 1 − 6Σd² / (n(n² − 1)); &nbsp; d = selisih peringkat, n = 265 desa</div>
+ <table><tr><th>Pembanding terhadap skema AHP</th><th>Spearman</th><th>Desa tetap di 20 besar</th></tr>
+  <tr><td>Bobot sama rata</td><td>0,93</td><td>16 desa</td></tr>
+  <tr><td>Adaptasi Anggraini &amp; Pratama (2025)</td><td>0,91</td><td>14 desa</td></tr></table>
+
+ <div class="step-h" id="m-web"><span>12</span><h3>Peta web</h3></div>
+ <p>Peta web dibangun dengan <i>plugin</i> qgis2web (pustaka Leaflet) dan grafik interaktif Plotly. Karena <i>weighted overlay</i> bersifat linear, rerata indeks desa untuk bobot apa pun dapat dihitung langsung di peramban sebagai jumlah hasil kali bobot dengan rerata skor setiap parameter, lalu dibagi jumlah bobot.</p>
+ <div class="callout">Di dasbor, kelas warna desa dihitung ulang dengan <b>kuintil</b> (masing-masing sekitar 53 desa) setiap kali bobot berubah, agar sebaran kelas tetap sebanding antarskema. Karena itu, warna di dasbor dapat sedikit berbeda dengan peta cetak yang memakai <i>natural breaks</i>.</div>
+
+ <div class="step-h" id="m-batas"><span>13</span><h3>Keterbatasan</h3></div>
+ <ul>
+  <li>Fasilitas di luar kabupaten tidak diperhitungkan, sehingga waktu tempuh di desa perbatasan, khususnya Wadaslintang dan Kepil, kemungkinan lebih panjang daripada kondisi sebenarnya.</li>
+  <li>Model raster isotropik memperlakukan lereng selalu menanjak dan memakai kecepatan rencana, sehingga belum mencerminkan arah perjalanan, kondisi permukaan jalan, cuaca, dan ketersediaan kendaraan.</li>
+  <li>Indeks bahaya InaRISK menggambarkan potensi bahaya, bukan probabilitas ruas jalan tertutup; skenario yang dipakai merupakan skenario terburuk.</li>
+  <li>Sekitar 22% wilayah <i>buffer</i>, atau 28,7% wilayah kabupaten, tidak memiliki nilai indeks bahaya pada data InaRISK sehingga diberi skor bahaya terendah dan diasumsikan tidak berbahaya.</li>
+  <li>Data WorldPop merupakan estimasi model, dan bobot AHP disusun berdasarkan pertimbangan peneliti dan literatur, bukan survei pakar.</li>
+ </ul>
+
+ <h3>Rujukan</h3>
+ <p class="ref">Anggraini, T. S., &amp; Pratama, A. S. P. (2025). Priority areas for public infrastructure development to support national equity, case study: East Nusa Tenggara, Indonesia. <i>The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XLVIII-M-5-2024</i>, 1–7. https://doi.org/10.5194/isprs-archives-XLVIII-M-5-2024-1-2025</p>
+ <p class="ref">Badan Nasional Penanggulangan Bencana. (2012). <i>Peraturan Kepala Badan Nasional Penanggulangan Bencana Nomor 02 Tahun 2012 tentang Pedoman Umum Pengkajian Risiko Bencana</i>. BNPB.</p>
+ <p class="ref">Dinas Kesehatan Provinsi Jawa Tengah. (2026). <i>Buku data dasar puskesmas dan rumah sakit Provinsi Jawa Tengah tahun 2025</i>. Dinas Kesehatan Provinsi Jawa Tengah.</p>
+ <p class="ref">Dinas Kesehatan Provinsi Jawa Tengah. (t.t.). <i>Data fasilitas pelayanan kesehatan: Puskesmas PONED</i> [Kumpulan data]. Diakses 27 November 2026, dari https://www.faskes.dinkesjatengprov.xyz/?page=poned</p>
+ <p class="ref">Pezzulo, C., Hornby, G. M., Sorichetta, A., Gaughan, A. E., Linard, C., Bird, T. J., Kerr, D., Lloyd, C. T., &amp; Tatem, A. J. (2017). Sub-national mapping of population pyramids and dependency ratios in Africa and Asia. <i>Scientific Data, 4</i>, 170089. https://doi.org/10.1038/sdata.2017.89</p>
+ <p class="ref">Republik Indonesia. (2006). <i>Peraturan Pemerintah Nomor 34 Tahun 2006 tentang Jalan</i>. Sekretariat Negara.</p>
+ <p class="ref">Saaty, T. L. (2008). Decision making with the analytic hierarchy process. <i>International Journal of Services Sciences, 1</i>(1), 83–98. https://doi.org/10.1504/IJSSCI.2008.017590</p>
+ <p class="ref">Tobler, W. (1993). <i>Three presentations on geographical analysis and modeling: Non-isotropic geographic modeling; speculations on the geometry of geography; and global spatial analysis</i> (Technical Report 93-1). National Center for Geographic Information and Analysis, University of California, Santa Barbara. https://escholarship.org/uc/item/05r820mz</p>
+</div>
+<aside>
+ <div class="box toc"><h4>Daftar isi</h4>
+  <a data-go="m-alir">Diagram alir</a><a data-go="m-data">1. Data</a><a data-go="m-bd">2. Basis data dan topologi</a><a data-go="m-vektor">3. Operasi vektor</a><a data-go="m-terrain">4. Terrain dan jalan kaki</a><a data-go="m-friksi">5. Friksi dan waktu tempuh</a><a data-go="m-longsor">6. Skenario longsor</a><a data-go="m-wus">7. Data WUS</a><a data-go="m-reklas">8. Reklasifikasi</a><a data-go="m-ahp">9. Pembobotan AHP</a><a data-go="m-overlay">10. <i>Weighted overlay</i></a><a data-go="m-desa">11. Agregasi dan sensitivitas</a><a data-go="m-web">12. Peta web</a><a data-go="m-batas">13. Keterbatasan</a></div>
+ <div class="box"><h4>Perangkat</h4><p style="font-size:13px;margin:0">QGIS 3.40 LTR, GRASS GIS (<i>r.cost</i>), <i>Print Layout</i>, qgis2web, Leaflet, dan Plotly.</p></div>
+</aside>
+</div></section>
+
+<!-- ============ PANDUAN ============ -->
+<section class="page" id="pg-panduan"><div class="wrap2 art single">
+<div>
+ <div class="eyebrow">Panduan</div>
+ <h2>Panduan penggunaan dasbor</h2>
+ <p>Cara tercepat mengenal dasbor adalah mengikuti tur interaktif. Tur menggelapkan layar dan menyorot satu fitur demi satu fitur, disertai penjelasan singkat. Tur muncul otomatis saat dasbor pertama kali dibuka dan dapat diulang kapan saja.</p>
+ <div class="callout" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><div style="flex:1;min-width:240px"><b>Tur interaktif (12 langkah)</b><br>Gunakan tombol <span class="kbd">Selanjutnya</span> dan <span class="kbd">Sebelumnya</span>, tombol panah <span class="kbd">←</span> <span class="kbd">→</span> pada papan ketik, atau <span class="kbd">Esc</span> untuk keluar.</div><button class="btn" onclick="mulaiTur(true)">Mulai tur interaktif</button></div>
+
+ <h3>Ringkasan fitur</h3>
+ <div class="gcards">
+  <div class="gc"><h4>1. Membaca warna desa</h4><p>Warna menunjukkan kelas indeks prioritas: hijau berarti sangat rendah dan merah berarti sangat tinggi. Legenda ada di kiri bawah peta dan dapat ditutup dengan tanda ✕.</p></div>
+  <div class="gc"><h4>2. Melihat rincian desa</h4><p>Arahkan kursor ke desa untuk melihat nama, indeks, dan peringkat. Klik desa untuk membuka jumlah WUS, waktu tempuh normal dan saat longsor, tambahan waktu, serta skor tiap parameter.</p></div>
+  <div class="gc"><h4>3. Mencari desa</h4><p>Ketik nama desa pada kotak <b>Cari desa</b>, pilih dari daftar, lalu tekan Enter. Peta akan memperbesar ke desa tersebut.</p></div>
+  <div class="gc"><h4>4. Mengubah bobot</h4><p>Geser empat penggeser pada <b>Bobot parameter</b>. Bobot dinormalisasi otomatis sehingga jumlahnya 1. Tombol skema mengembalikan bobot ke AHP penelitian, sama rata, atau adaptasi Anggraini &amp; Pratama (2025).</p></div>
+  <div class="gc"><h4>5. Memakai grafik</h4><p>Klik batang pada grafik sepuluh desa teratas untuk memperbesar ke desa tersebut. Kurva cakupan menunjukkan persentase WUS yang terjangkau menurut waktu tempuh.</p></div>
+  <div class="gc"><h4>6. Mengatur tampilan</h4><p>Tombol panah kecil di tepi panel menyembunyikan atau menampilkan panel. Tombol <b>⌂ Wonosobo</b> mengembalikan tampilan seluruh kabupaten, dan ikon lapisan di kanan atas menyalakan atau mematikan lapisan.</p></div>
+ </div>
+ <h3>Simbol pada peta</h3>
+ <p><img src="markers/sym_pkm.svg" width="16" style="vertical-align:-3px"> Puskesmas PONED &nbsp;&nbsp; <img src="markers/sym_rs.svg" width="16" style="vertical-align:-3px"> Rumah sakit PONEK &nbsp;&nbsp; <span style="display:inline-block;width:18px;height:10px;border:2px solid #000;vertical-align:-1px"></span> Batas kabupaten</p>
+ <h3>Saran pemakaian</h3>
+ <ul>
+  <li>Dasbor paling nyaman dibuka di layar laptop atau komputer. Di ponsel, peta tampil di atas dan panel di bawah.</li>
+  <li>Bandingkan ketiga skema bobot: desa yang tetap berwarna merah pada semua skema merupakan prioritas yang paling kuat.</li>
+ </ul>
+</div>
+</div></section>
+
+<!-- ============ FAQ ============ -->
+<section class="page" id="pg-faq"><div class="wrap2 art single">
+<div>
+ <div class="eyebrow">FAQ</div>
+ <h2>Pertanyaan yang sering diajukan</h2>
+ <details class="q"><summary>Apa itu PONED dan PONEK?</summary><p>PONED (Pelayanan Obstetri Neonatal Emergensi Dasar) adalah puskesmas yang mampu menangani kegawatdaruratan ibu dan bayi baru lahir tingkat dasar serta melakukan stabilisasi sebelum merujuk. PONEK (Pelayanan Obstetri Neonatal Emergensi Komprehensif) adalah rumah sakit yang mampu menangani kasus rujukan, termasuk seksio sesarea dan transfusi darah.</p></details>
+ <details class="q"><summary>Mengapa memakai ambang dua jam?</summary><p>Komisi Lancet untuk Bedah Global menetapkan dua jam sebagai batas waktu tempuh yang dapat diterima untuk mencapai fasilitas yang mampu melakukan tindakan bedah darurat, termasuk seksio sesarea (Meara dkk., 2015, dalam Tjokroprawiro dkk., 2024). Ambang 30, 60, dan 90 menit juga ditampilkan agar perbedaan antarwilayah terlihat.</p></details>
+ <details class="q"><summary>Bagaimana waktu tempuh dihitung?</summary><p>Dengan model permukaan biaya (raster 30 m). Setiap sel diberi waktu tempuh berdasarkan kecepatan rencana jalan atau kecepatan jalan kaki menurut lereng, lalu waktu kumulatif dari fasilitas terdekat dihitung dengan <i>r.cost</i> di QGIS. Penjelasan lengkap ada di halaman <a href="#metodologi">Metodologi</a>.</p></details>
+ <details class="q"><summary>Apa arti skenario longsor?</summary><p>Semua ruas jalan yang melintasi sel bahaya longsor tinggi (InaRISK, indeks &gt; 0,666) dianggap tidak dapat dilalui kendaraan sehingga hanya dapat ditempuh dengan berjalan kaki. Ini skenario terburuk, bukan prediksi kejadian.</p></details>
+ <details class="q"><summary>Mengapa peringkat desa berubah ketika bobot digeser?</summary><p>Indeks adalah jumlah skor berbobot. Desa yang skornya tinggi pada satu parameter saja, misalnya hanya waktu tempuh, akan naik atau turun tajam ketika bobot parameter itu diubah. Desa yang stabil di semua skema adalah prioritas paling kuat.</p></details>
+ <details class="q"><summary>Mengapa warna desa di dasbor berbeda dengan peta di paper?</summary><p>Peta cetak memakai lima kelas <i>natural breaks</i> (Jenks) untuk bobot AHP. Dasbor memakai kuintil yang dihitung ulang setiap kali bobot berubah, sehingga sebaran kelas tetap sebanding antarskema bobot.</p></details>
+ <details class="q"><summary>Apakah fasilitas di kabupaten tetangga diperhitungkan?</summary><p>Tidak. Hanya fasilitas di Kabupaten Wonosobo yang dipakai, sehingga desa perbatasan dapat tampak lebih jauh daripada kenyataannya.</p></details>
+ <details class="q"><summary>Dari mana data penduduk WUS?</summary><p>Dari WorldPop Age and Sex Structures 2023 (perempuan 15–49 tahun, resolusi 100 m). Data ini merupakan estimasi model, bukan hasil sensus per rumah.</p></details>
+ <details class="q"><summary>Siapa pembuat peta web ini?</summary><p>Diandra Keisya Jihan Feriska, Program Studi Magister Teknik Geomatika, Departemen Teknik Geodesi, Fakultas Teknik, Universitas Gadjah Mada, sebagai proyek akhir mata kuliah Praktikum Sistem Informasi Geospasial, 2026.</p></details>
+</div>
+</div></section>
+
+<button id="tgl" onclick="togglePanel()" title="Sembunyikan panel" aria-label="Sembunyikan atau tampilkan panel"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+<div id="tur-blok"></div><div id="tur-lubang"></div>
+<div id="tur-kartu" role="dialog" aria-live="polite"><button class="lewati" onclick="tutupTur()">Lewati</button><h5 id="tur-j"></h5><div class="bar"><i id="tur-bar"></i></div><p id="tur-d"></p><div class="nav"><span class="n" id="tur-n"></span><button id="tur-prev" onclick="langkahTur(-1)">Sebelumnya</button><button class="utama" id="tur-next" onclick="langkahTur(1)">Selanjutnya</button></div></div>
+
+<div id="panel">
+<h1>Prioritas peningkatan akses PONED/PONEK per desa</h1>
+<div class="sub">Warna desa = kelas indeks prioritas. Klik desa untuk melihat rincian, atau cari namanya di bawah.</div>
+<details open id="d-ring"><summary>Ringkasan</summary>
+<div class="stat"><div><b>83,7% → 72,9%</b>WUS ≤ 30 menit ke PONED/PONEK (normal → longsor)</div><div><b>98,9% → 93,4%</b>WUS ≤ 2 jam ke RS PONEK (normal → longsor)</div><div><b>229.478</b>perempuan usia subur (15–49 tahun)</div><div><b>8 + 2</b>puskesmas PONED + RS PONEK</div></div></details>
+<details open id="d-cari"><summary>Cari desa</summary>
+<div class="srch"><input id="cari" list="dl" placeholder="Ketik nama desa…" autocomplete="off"><datalist id="dl"></datalist><button onclick="cariDesa()">Cari</button></div></details>
+<details open id="d-bobot"><summary>Bobot parameter</summary>
+<div class="hint">Geser untuk mengubah tingkat kepentingan. Angka di kanan adalah bobot setelah dinormalisasi (jumlah = 1).</div>
+<div class="sl"><span>Waktu tempuh</span><input type="range" id="w0" min="0" max="100" value="48.3" step="0.1" aria-label="Bobot waktu tempuh"><b id="v0"></b></div>
+<div class="sl"><span>Kepadatan WUS</span><input type="range" id="w1" min="0" max="100" value="27.2" step="0.1" aria-label="Bobot kepadatan WUS"><b id="v1"></b></div>
+<div class="sl"><span>Bahaya longsor</span><input type="range" id="w2" min="0" max="100" value="15.7" step="0.1" aria-label="Bobot bahaya longsor"><b id="v2"></b></div>
+<div class="sl"><span>Kerapatan jalan</span><input type="range" id="w3" min="0" max="100" value="8.8" step="0.1" aria-label="Bobot kerapatan jalan"><b id="v3"></b></div>
+<div class="btns"><button onclick="setW([48.3,27.2,15.7,8.8])">AHP penelitian</button><button onclick="setW([25,25,25,25])">Sama rata</button><button onclick="setW([32.9,13.9,36.8,16.4])">Anggraini &amp; Pratama (2025)</button></div>
+<div class="lg" id="lg"></div></details>
+<details open id="d-top"><summary>Sepuluh desa prioritas tertinggi</summary><div class="hint">Klik batang untuk memperbesar ke desa tersebut.</div><div id="ch1" style="height:300px"></div></details>
+<details open id="d-kurva"><summary>Cakupan WUS menurut waktu tempuh</summary><div id="ch2" style="height:280px"></div></details>
+<div class="note">Sumber: RBI 1:25.000 (BIG), DEMNAS (BIG), indeks bahaya longsor InaRISK (BNPB), WorldPop 2023, lokasi PONED/PONEK Dinkes Prov. Jawa Tengah (t.t., 2026), peta dasar © OpenStreetMap contributors. Penjelasan lengkap ada di halaman <a href="#metodologi">Metodologi</a> dan <a href="#panduan">Panduan</a>.<br>Disusun oleh Diandra Keisya Jihan Feriska, Magister Teknik Geomatika UGM, 2026.</div>
+</div>
+
+<script>
+var CUR={"menit": [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180], "wn": [0.02, 12.58, 26.77, 43.24, 60.12, 73.71, 83.67, 89.71, 93.48, 96.39, 98.11, 98.88, 99.28, 99.67, 99.95, 99.99, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0], "wl": [0.02, 12.37, 24.86, 39.15, 53.77, 63.8, 72.93, 78.54, 83.53, 86.45, 88.11, 90.01, 91.52, 93.5, 95.23, 96.65, 97.94, 98.73, 99.27, 99.39, 99.6, 99.67, 99.75, 99.86, 99.89, 99.9, 99.94, 99.97, 99.99, 99.99, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0], "kn": [0.0, 7.22, 14.86, 24.61, 35.29, 42.86, 50.62, 56.11, 61.64, 66.76, 71.41, 75.61, 79.9, 83.15, 86.16, 89.16, 91.39, 93.7, 95.51, 96.71, 97.32, 97.72, 98.24, 98.75, 98.9, 99.01, 99.11, 99.23, 99.38, 99.56, 99.94, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0], "kl": [0.0, 7.17, 14.3, 23.69, 34.47, 41.12, 47.99, 51.72, 55.94, 59.45, 61.86, 65.93, 69.12, 71.54, 73.4, 75.97, 78.17, 80.34, 83.11, 85.31, 87.09, 88.49, 90.48, 92.04, 93.44, 95.21, 96.24, 97.2, 97.78, 98.09, 98.4, 98.6, 98.75, 98.91, 99.02, 99.06, 99.09]};
+var COL=['#1a9850','#91cf60','#fee08b','#fc8d59','#d73027'], KL=['Sangat rendah','Rendah','Sedang','Tinggi','Sangat tinggi'];
+var W=[48.3,27.2,15.7,8.8], BR=[];
+function f2(x,d){return x.toFixed(d).replace('.',',');}
+function idx(p){var s=W[0]+W[1]+W[2]+W[3]; if(s==0)return 0; return (W[0]*p.sw_mean+W[1]*p.sp_mean+W[2]*p.sl_mean+W[3]*p.sj_mean)/s;}
+function cls(v){for(var i=4;i>0;i--){if(v>=BR[i])return i;}return 0;}
+function recompute(){
+  var vals=[]; layer_Prioritasdesa_2.eachLayer(function(l){l.feature.properties._ix=idx(l.feature.properties); vals.push(l.feature.properties._ix);});
+  var s=vals.slice().sort(function(a,b){return a-b}); BR=[0,1,2,3,4].map(function(q){return s[Math.floor(q*s.length/5)];});
+  var desc=vals.slice().sort(function(a,b){return b-a});
+  layer_Prioritasdesa_2.eachLayer(function(l){var p=l.feature.properties; p._rk=desc.indexOf(p._ix)+1;});
+  layer_Prioritasdesa_2.setStyle(styleDyn);
+  var ws=W[0]+W[1]+W[2]+W[3]; for(var i=0;i<4;i++)document.getElementById('v'+i).textContent=f2(ws?W[i]/ws:0,3);
+  var lg=''; for(var i=0;i<5;i++)lg+='<span><i style="background:'+COL[i]+'"></i>'+KL[i]+'</span>'; document.getElementById('lg').innerHTML=lg+'<span style="color:#666">(kuintil indeks desa)</span>';
+  var feats=[]; layer_Prioritasdesa_2.eachLayer(function(l){feats.push(l.feature.properties)}); feats.sort(function(a,b){return b._ix-a._ix}); var t=feats.slice(0,10).reverse();
+  Plotly.react('ch1',[{type:'bar',orientation:'h',x:t.map(function(p){return p._ix}),y:t.map(function(p){return p.NAMOBJ+' ('+p.WADMKC+')'}),marker:{color:'#d73027'},hovertemplate:'%{y}<br>Indeks %{x:.3f}<extra></extra>'}],{margin:{l:150,r:10,t:5,b:35},xaxis:{title:{text:'Indeks prioritas',font:{size:11}},range:[Math.min.apply(null,t.map(function(p){return p._ix}))-0.2,null]},font:{family:'Arial',size:11},separators:',.'},{displayModeBar:false,responsive:true});
+}
+function styleDyn(feature){return {pane:'pane_Prioritasdesa_2',opacity:1,color:'#ffffff',weight:0.6,fillOpacity:0.78,fillColor:COL[cls(feature.properties._ix)],interactive:true};}
+layer_Prioritasdesa_2.options.style=styleDyn;
+layer_Prioritasdesa_2.eachLayer(function(l){l.bindPopup(function(){var p=l.feature.properties;return '<b>'+p.NAMOBJ+'</b>, Kec. '+p.WADMKC+'<table style="font-size:12px">'+
+ '<tr><td>Indeks prioritas (bobot aktif)</td><td><b>'+f2(p._ix,3)+'</b> (peringkat '+p._rk+' dari 265)</td></tr>'+
+ '<tr><td>Jumlah WUS</td><td>'+Math.round(p.pop).toLocaleString('id-ID')+' jiwa</td></tr>'+
+ '<tr><td>Waktu tempuh normal</td><td>'+f2(p.waktu_n,1)+' menit</td></tr>'+
+ '<tr><td>Waktu tempuh skenario longsor</td><td>'+f2(p.waktu_l,1)+' menit</td></tr>'+
+ '<tr><td>Tambahan waktu</td><td>'+f2(p.tambah_menit,1)+' menit</td></tr>'+
+ '<tr><td>WUS > 2 jam saat longsor</td><td>'+f2(p.persen_l120,1)+'%</td></tr>'+
+ '<tr><td>Skor rerata (waktu/WUS/longsor/jalan)</td><td>'+[p.sw_mean,p.sp_mean,p.sl_mean,p.sj_mean].map(function(x){return f2(x,2)}).join(' / ')+'</td></tr></table>';});});
+function setW(a){W=a.slice(); for(var i=0;i<4;i++)document.getElementById('w'+i).value=a[i]; recompute();}
+for(var i=0;i<4;i++){(function(i){document.getElementById('w'+i).addEventListener('input',function(e){W[i]=parseFloat(e.target.value);recompute();});})(i);}
+recompute();
+Plotly.newPlot('ch2',[
+ {x:CUR.menit,y:CUR.wn,name:'PONED/PONEK, normal',line:{color:'#1f3b73',width:2.2}},
+ {x:CUR.menit,y:CUR.wl,name:'PONED/PONEK, longsor',line:{color:'#1f3b73',width:2.2,dash:'dash'}},
+ {x:CUR.menit,y:CUR.kn,name:'RS PONEK, normal',line:{color:'#d95f0e',width:2.2}},
+ {x:CUR.menit,y:CUR.kl,name:'RS PONEK, longsor',line:{color:'#d95f0e',width:2.2,dash:'dash'}}],
+ {margin:{l:45,r:10,t:5,b:40},xaxis:{title:{text:'Waktu tempuh (menit)',font:{size:11}},range:[0,180],dtick:30},yaxis:{title:{text:'WUS terjangkau (%)',font:{size:11}},range:[0,101]},legend:{orientation:'h',y:-0.32,font:{size:10}},font:{family:'Arial',size:11},separators:',.',hovermode:'x unified'},{displayModeBar:false,responsive:true});
+</script>
+<script>
+// ---------- navigasi halaman ----------
+var ALIAS={'#dashboard':'#dasbor','#metode':'#metodologi','':'#beranda','#':'#beranda'};
+var HAL=['#beranda','#tentang','#metodologi','#panduan','#faq'];
+var dasborPernah=false;
+function route(){
+  var h=(location.hash||'').split('/')[0]; if(ALIAS[h]!==undefined)h=ALIAS[h]; if(HAL.indexOf(h)<0&&h!=='#dasbor')h='#beranda';
+  document.querySelectorAll('.page').forEach(function(p){p.style.display='none'});
+  if(h!=='#dasbor'){var pg=document.getElementById('pg-'+h.slice(1));pg.style.display='block';pg.scrollTop=0;}
+  document.querySelectorAll('#hdr nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')===h)});
+  document.querySelector('#hdr nav').classList.remove('open');
+  if(h==='#dasbor'){setTimeout(function(){map.invalidateSize()},60);
+    if(!dasborPernah){dasborPernah=true;var sudah=false;try{sudah=localStorage.getItem('sigap_tur_v1')==='1'}catch(e){}
+      if(!sudah&&!turAktif)setTimeout(function(){mulaiTur(false)},700);}}
+  else if(turAktif){tutupTur();}
+}
+window.addEventListener('hashchange',route);
+document.querySelectorAll('[data-go]').forEach(function(a){a.style.cursor='pointer';a.addEventListener('click',function(){var t=document.getElementById(a.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+
+// ---------- panel ----------
+function togglePanel(){var h=document.body.classList.toggle('nopanel');var b=document.getElementById('tgl');b.title=h?'Tampilkan panel':'Sembunyikan panel';setTimeout(function(){map.invalidateSize()},60);}
+
+// ---------- desa: tooltip, pencarian, grafik ----------
+var desaIdx={};layer_Prioritasdesa_2.eachLayer(function(l){var p=l.feature.properties;var k=p.NAMOBJ+' ('+p.WADMKC+')';desaIdx[k.toLowerCase()]=l;
+ l.bindTooltip(function(){return '<b>'+p.NAMOBJ+'</b> · '+p.WADMKC+'<br>Indeks '+f2(p._ix,2)+' · peringkat '+p._rk},{sticky:true,direction:'top'});});
+var dl=document.getElementById('dl');Object.keys(desaIdx).sort().forEach(function(k){var o=document.createElement('option');var l=desaIdx[k];o.value=l.feature.properties.NAMOBJ+' ('+l.feature.properties.WADMKC+')';dl.appendChild(o);});
+function zoomDesa(l){map.fitBounds(l.getBounds(),{maxZoom:14,padding:[30,30]});setTimeout(function(){l.openPopup(l.getBounds().getCenter())},400);}
+function cariDesa(){var q=document.getElementById('cari').value.trim().toLowerCase();if(!q)return;var l=desaIdx[q];if(!l){var ks=Object.keys(desaIdx).filter(function(k){return k.indexOf(q)>=0});if(ks.length)l=desaIdx[ks[0]];}
+ var c=document.getElementById('cari');if(l){c.style.borderColor='';zoomDesa(l);}else{c.style.borderColor='#d73027';c.placeholder='Desa tidak ditemukan';c.value='';}}
+document.getElementById('cari').addEventListener('keydown',function(e){if(e.key==='Enter')cariDesa();});
+document.getElementById('cari').addEventListener('change',cariDesa);
+document.getElementById('ch1').on && document.getElementById('ch1').on('plotly_click',function(ev){var y=ev.points[0].y.toLowerCase();if(desaIdx[y])zoomDesa(desaIdx[y]);});
+
+// ---------- kontrol peta ----------
+var Lg=L.control({position:'bottomleft'});Lg.onAdd=function(){var d=L.DomUtil.create('div','maplg');var h='<span class="x" title="Sembunyikan legenda" onclick="this.parentNode.style.display=\'none\'">✕</span><b>Legenda</b><img src="markers/sym_pkm.svg">Puskesmas PONED<br><img src="markers/sym_rs.svg">Rumah sakit PONEK<br><i style="background:none;border:2px solid #000"></i>Batas kabupaten<br><b style="margin-top:6px">Kelas prioritas desa</b>';
+ for(var i=4;i>=0;i--)h+='<i style="background:'+COL[i]+'"></i>'+KL[i]+'<br>';d.innerHTML=h+'<span style="font-size:10.5px;color:#666">kuintil indeks menurut bobot aktif</span>';L.DomEvent.disableClickPropagation(d);return d;};Lg.addTo(map);
+var Home=L.control({position:'topleft'});Home.onAdd=function(){var d=L.DomUtil.create('div','btnmap');d.id='btn-home';d.innerHTML='⌂ Wonosobo';d.title='Kembali ke tampilan seluruh kabupaten';d.onclick=function(){map.fitBounds(layer_BatasKabupatenWonosobo_3.getBounds())};L.DomEvent.disableClickPropagation(d);return d;};Home.addTo(map);
+var Tur=L.control({position:'topleft'});Tur.onAdd=function(){var d=L.DomUtil.create('div','btnmap');d.id='btn-tur';d.innerHTML='? Tur';d.title='Mulai tur panduan';d.onclick=function(){mulaiTur(true)};L.DomEvent.disableClickPropagation(d);return d;};Tur.addTo(map);
+setTimeout(function(){try{lay.collapse()}catch(e){}},300);
+
+// ---------- tur panduan bersorotan ----------
+var TUR=[
+ {j:'Selamat datang di SIGAP Ibu Wonosobo',d:'Dasbor ini menampilkan prioritas peningkatan akses ke puskesmas PONED dan RS PONEK untuk 265 desa/kelurahan di Kabupaten Wonosobo. Ikuti tur singkat ini untuk mengenal fitur-fiturnya.'},
+ {el:'#map',j:'Peta prioritas desa',d:'Warna desa menunjukkan kelas indeks prioritas, dari hijau (sangat rendah) hingga merah (sangat tinggi). Arahkan kursor ke desa untuk melihat nama, indeks, dan peringkat; klik desa untuk membuka rinciannya.',dalam:true},
+ {el:'.maplg',j:'Legenda',d:'Legenda menjelaskan simbol fasilitas, batas kabupaten, dan kelas prioritas. Kelas dihitung ulang dengan kuintil setiap kali bobot berubah. Tutup dengan tanda ✕ bila mengganggu.'},
+ {el:'.leaflet-control-layers',j:'Lapisan peta',d:'Arahkan kursor ke ikon ini untuk menyalakan atau mematikan lapisan, misalnya raster kelas indeks prioritas, batas kabupaten, dan simbol fasilitas.'},
+ {el:'.leaflet-top.leaflet-left',j:'Navigasi peta',d:'Tombol ⌂ Wonosobo mengembalikan tampilan ke seluruh kabupaten, tombol ? Tur mengulang panduan ini, dan alat ukur dipakai untuk mengukur jarak di peta.'},
+ {el:'#d-ring',j:'Ringkasan',d:'Angka kunci penelitian: cakupan WUS dalam 30 menit dan dua jam pada kondisi normal dan skenario longsor. Setiap bagian panel dapat dibuka-tutup dengan mengklik judulnya.',panel:true},
+ {el:'#d-cari',j:'Cari desa',d:'Ketik nama desa, pilih dari daftar, lalu tekan Enter. Peta akan memperbesar ke desa tersebut dan membuka rinciannya.',panel:true},
+ {el:'#d-bobot',j:'Bobot parameter',d:'Geser bobot waktu tempuh, kepadatan WUS, bahaya longsor, dan kerapatan jalan. Warna desa, peringkat, dan grafik langsung diperbarui. Tombol di bawahnya memuat skema siap pakai.',panel:true},
+ {el:'#d-top',j:'Sepuluh desa teratas',d:'Peringkat sepuluh desa dengan indeks tertinggi menurut bobot aktif. Klik salah satu batang untuk langsung menuju desa tersebut.',panel:true},
+ {el:'#d-kurva',j:'Kurva cakupan WUS',d:'Persentase WUS yang terjangkau menurut waktu tempuh. Garis utuh adalah kondisi normal, garis putus-putus adalah skenario longsor.',panel:true},
+ {el:'#tgl',j:'Sembunyikan panel',d:'Klik panah kecil ini untuk menyembunyikan panel agar peta tampil lebih luas. Klik lagi untuk menampilkannya kembali.'},
+ {el:'#hdr nav',j:'Halaman lain',d:'Penjelasan penelitian, metodologi lengkap, panduan, dan FAQ tersedia di menu ini. Tur dapat diulang kapan saja melalui tombol ? Tur di peta atau halaman Panduan.'}
+];
+var turAktif=false, turI=0;
+function $t(id){return document.getElementById(id)}
+function mulaiTur(paksa){
+  if(location.hash.split('/')[0]!=='#dasbor'&&location.hash!=='#dashboard'){location.hash='#dasbor';setTimeout(function(){mulaiTur(paksa)},500);return;}
+  turAktif=true;turI=0;$t('tur-blok').style.display='block';$t('tur-lubang').style.display='block';$t('tur-kartu').style.display='block';tampilTur();
+}
+function tutupTur(){turAktif=false;var pn=document.getElementById('panel');if(pn)pn.scrollTop=0;['tur-blok','tur-lubang','tur-kartu'].forEach(function(i){$t(i).style.display='none'});try{localStorage.setItem('sigap_tur_v1','1')}catch(e){}}
+function langkahTur(n){var k=turI+n;if(k>=TUR.length){tutupTur();return;}if(k<0)return;turI=k;tampilTur();}
+function tampilTur(){
+  var s=TUR[turI];$t('tur-j').textContent=s.j;$t('tur-d').textContent=s.d;$t('tur-n').textContent=(turI+1)+' dari '+TUR.length;
+  $t('tur-bar').style.width=((turI+1)/TUR.length*100)+'%';$t('tur-prev').disabled=turI===0;$t('tur-next').textContent=turI===TUR.length-1?'Selesai':'Selanjutnya';
+  if(s.panel||s.el==='#tgl'){if(document.body.classList.contains('nopanel'))togglePanel();}
+  var el=s.el?document.querySelector(s.el):null;
+  if(el&&el.tagName==='DETAILS')el.open=true;
+  if(el&&s.panel){el.scrollIntoView({block:'nearest',behavior:'smooth'});}
+  setTimeout(function(){posisiTur(el,s)},s.panel?320:20);
+}
+function posisiTur(el,s){
+  var vw=window.innerWidth,vh=window.innerHeight,k=$t('tur-kartu'),lb=$t('tur-lubang'),kw=k.offsetWidth,kh=k.offsetHeight,g=14;
+  if(!el||!el.getClientRects().length){lb.style.left=(vw/2)+'px';lb.style.top=(vh/2)+'px';lb.style.width='0px';lb.style.height='0px';lb.style.outlineColor='transparent';
+    k.style.left=Math.max(12,(vw-kw)/2)+'px';k.style.top=Math.max(12,(vh-kh)/2)+'px';return;}
+  lb.style.outlineColor='';
+  var r=el.getBoundingClientRect(),p=6,x=Math.max(4,r.left-p),y=Math.max(2,r.top-p),w=Math.min(vw-4,r.right+p)-x,h=Math.min(vh-4,r.bottom+p)-y;
+  lb.style.left=x+'px';lb.style.top=y+'px';lb.style.width=w+'px';lb.style.height=h+'px';
+  var L_,T_;
+  if(s.dalam){L_=x+(w-kw)/2;T_=y+(h-kh)/2;}
+  else if(x+w+g+kw<vw-8){L_=x+w+g;T_=y;}
+  else if(x-g-kw>8){L_=x-g-kw;T_=y;}
+  else if(y+h+g+kh<vh-8){L_=x;T_=y+h+g;}
+  else if(y-g-kh>60){L_=x;T_=y-g-kh;}
+  else{L_=(vw-kw)/2;T_=(vh-kh)/2;}
+  L_=Math.min(Math.max(12,L_),vw-kw-12);T_=Math.min(Math.max(66,T_),vh-kh-12);
+  k.style.left=L_+'px';k.style.top=T_+'px';
+}
+document.addEventListener('keydown',function(e){if(!turAktif)return;if(e.key==='Escape')tutupTur();else if(e.key==='ArrowRight')langkahTur(1);else if(e.key==='ArrowLeft')langkahTur(-1);});
+window.addEventListener('resize',function(){if(turAktif)tampilTur();});
+route();
+</script></body>
+</html>
