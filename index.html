@@ -241,7 +241,7 @@
       </div>
       <div class="sub-j">Bobot parameter</div>
       <div id="slider"></div>
-      <div class="catatan-p">Bobot dinormalisasi sehingga jumlahnya 1. Indeks desa dihitung ulang sebagai Σ wᵢ·sᵢ / Σ wᵢ dari rerata skor setiap parameter, lalu dikelompokkan dengan kuintil (±53 desa per kelas).</div>
+      <div class="catatan-p">Setiap parameter diberi nilai kepentingan 0–100 secara mandiri; mengubah satu parameter tidak menggeser parameter lain. Bobot ternormalisasi adalah nilai dibagi jumlah keempat nilai, lalu indeks desa dihitung sebagai Σ wᵢ·sᵢ dari rerata skor setiap parameter dan dikelompokkan dengan kuintil (±53 desa per kelas).</div>
       <div class="sub-j">Perbandingan dengan skema AHP</div>
       <table class="akad" style="font-size:12.5px"><thead><tr><th>Ukuran</th><th class="r">Nilai</th></tr></thead><tbody id="tabel-banding"></tbody></table>
       <button class="btn-unduh" id="unduh-csv"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Unduh tabel desa (CSV)</button>
@@ -484,7 +484,7 @@
         <li><b>Pilih skenario</b>Pada tab Ikhtisar, beralih antara kondisi normal dan skenario longsor. Indikator cakupan dan grafik kecamatan langsung menyesuaikan.</li>
         <li><b>Buka profil desa</b>Klik desa pada peta atau gunakan pencarian di tab Desa. Profil memuat jumlah WUS, waktu tempuh normal dan longsor, persentase WUS di atas dua jam, peringkat, serta komposisi skor terhadap median kabupaten.</li>
         <li><b>Klik fasilitas</b>Simbol puskesmas dan rumah sakit membuka kartu fasilitas berisi foto, atribut resmi, dan kinerja model (WUS terlayani dan rerata waktu tempuh dalam wilayah layanannya).</li>
-        <li><b>Ubah bobot</b>Pada tab Bobot, geser empat penggeser atau pilih skema bawaan. Warna desa, peringkat, dan tabel perbandingan dengan skema AHP diperbarui seketika. Tabel desa dapat diunduh dalam format CSV.</li>
+        <li><b>Ubah bobot</b>Pada tab Bobot, atur nilai kepentingan setiap parameter dengan penggeser atau kotak angka, atau pilih skema bawaan. Hanya parameter yang diubah yang bergerak, sedangkan bobot ternormalisasi ditampilkan di bawahnya. Warna desa, peringkat, dan tabel perbandingan dengan skema AHP diperbarui seketika. Tabel desa dapat diunduh dalam format CSV.</li>
         <li><b>Ganti tema peta</b>Pada tab Lapisan, pilih tema raster 30 m (waktu tempuh, tambahan waktu, bahaya longsor, atau kelas indeks), atur transparansi, dan aktifkan lapisan tambahan seperti batas kecamatan dan ruas jalan rawan.</li>
         <li><b>Bandingkan skenario</b>Tombol <i>Bandingkan normal dan longsor</i> membelah peta; geser pegangan di tengah untuk membandingkan waktu tempuh kedua skenario pada lokasi yang sama.</li>
       </ol>

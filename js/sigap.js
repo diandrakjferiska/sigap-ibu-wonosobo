@@ -16,6 +16,7 @@ var FAS = json_PuskesmasPONEDdanRSPONEK_4.features;
 var N = DESA.length;
 var SKOR = ['sw_mean', 'sp_mean', 'sl_mean', 'sj_mean'];
 var NAMA_SKOR = ['Waktu tempuh', 'Kepadatan WUS', 'Bahaya longsor', 'Kerapatan jalan'];
+var WARNA_W = ['#0f2b52', '#2f6fb7', '#c0392b', '#c9a227'];
 var SKEMA = { ahp: [0.483, 0.272, 0.157, 0.088], sama: [0.25, 0.25, 0.25, 0.25], ang: [0.329, 0.139, 0.368, 0.164] };
 var NAMA_SKEMA = { ahp: 'AHP penelitian', sama: 'Sama rata', ang: 'Adaptasi Anggraini & Pratama (2025)' };
 var WARNA5 = ['#1a9850', '#91cf60', '#fee08b', '#fc8d59', '#d73027'];
@@ -34,7 +35,7 @@ function kecFas(p) { var m = /Kec\.\s*([A-Za-z ]+)/.exec(String(p.alamat).replac
 var MEDIAN = SKOR.map(function (k) { var v = DESA.map(function (f) { return f.properties[k]; }).sort(function (a, b) { return a - b; }); return (v[(N - 1) >> 1] + v[N >> 1]) / 2; });
 
 /* --------------------------------------------------------------- indeks */
-var bobot = SKEMA.ahp.slice(), skemaAktif = 'ahp';
+var bobot = SKEMA.ahp.map(function (w) { return w * 100; }), skemaAktif = 'ahp';
 var HASIL = [], BREAKS = [], RANK_AHP = [];
 function hitung(w) {
   var s = w[0] + w[1] + w[2] + w[3] || 1;
@@ -305,10 +306,20 @@ function bangunPanel() {
   $('#cari-desa').addEventListener('change', cari);
 
   var sl = $('#slider');
+  sl.insertAdjacentHTML('beforeend', '<div class="komposisi" id="komposisi"></div><div class="komp-leg" id="komp-leg"></div>');
   NAMA_SKOR.forEach(function (n, k) {
-    sl.insertAdjacentHTML('beforeend', '<div class="slider-b"><div class="bar1"><span>' + n + '</span><span class="num" id="w' + k + '"></span></div><input type="range" min="0" max="100" step="1" data-k="' + k + '"></div>');
+    sl.insertAdjacentHTML('beforeend', '<div class="bobot-b"><div class="bar1"><span><i class="tt-w" style="background:' + WARNA_W[k] + '"></i>' + n + '</span>' +
+      '<span class="isi-w"><input type="number" min="0" max="100" step="0.1" data-k="' + k + '" aria-label="Nilai kepentingan ' + n + '"></span></div>' +
+      '<input type="range" min="0" max="100" step="0.1" data-k="' + k + '" aria-label="' + n + '">' +
+      '<div class="efektif" id="w' + k + '"></div></div>');
   });
-  $$('#slider input').forEach(function (inp) { inp.addEventListener('input', function () { bobot[+inp.getAttribute('data-k')] = +inp.value / 100; skemaAktif = null; $$('#preset button').forEach(function (b) { b.classList.remove('on'); }); perbarui(); }); });
+  function ubah(k, v, sumber) {
+    v = Math.max(0, Math.min(100, +v || 0)); bobot[k] = v;
+    $$('#slider input[data-k="' + k + '"]').forEach(function (el) { if (el !== sumber) el.value = v; });
+    skemaAktif = null; $$('#preset button').forEach(function (b) { b.classList.remove('on'); }); perbarui();
+  }
+  $$('#slider input[type=range]').forEach(function (inp) { inp.addEventListener('input', function () { ubah(+inp.getAttribute('data-k'), inp.value, inp); }); });
+  $$('#slider input[type=number]').forEach(function (inp) { inp.addEventListener('change', function () { ubah(+inp.getAttribute('data-k'), inp.value, null); }); });
   $$('#preset button').forEach(function (b) { b.addEventListener('click', function () { setSkema(b.getAttribute('data-p')); }); });
   $('#unduh-csv').addEventListener('click', unduhCSV);
 
@@ -392,15 +403,18 @@ function bukaKec(n) {
 
 /* ------------------------------------------------------------- bobot */
 function setSkema(k) {
-  skemaAktif = k; bobot = SKEMA[k].slice();
+  skemaAktif = k; bobot = SKEMA[k].map(function (w) { return Math.round(w * 1000) / 10; });
+  $$('#slider input').forEach(function (el) { el.value = bobot[+el.getAttribute('data-k')]; });
   $$('#preset button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-p') === k); });
   perbarui();
 }
 var tunda = null;
 function perbarui() {
   var s = bobot.reduce(function (a, b) { return a + b; }, 0) || 1;
-  var maks = Math.max.apply(null, bobot) || 1;
-  $$('#slider input').forEach(function (inp, k) { inp.value = Math.round(bobot[k] / maks * 100); $('#w' + k).textContent = fmt(bobot[k] / s, 3); });
+  NAMA_SKOR.forEach(function (n, k) { $('#w' + k).innerHTML = 'Bobot ternormalisasi <b class="num">' + fmt(bobot[k] / s, 3) + '</b> (' + fmt(bobot[k] / s * 100, 1) + '%)'; });
+  $('#komposisi').innerHTML = bobot.map(function (w, k) { return '<span style="width:' + (w / s * 100) + '%;background:' + WARNA_W[k] + '" title="' + NAMA_SKOR[k] + ' ' + fmt(w / s, 3) + '"></span>'; }).join('');
+  var jml = bobot.reduce(function (a, b) { return a + b; }, 0);
+  $('#komp-leg').innerHTML = jml > 0 ? 'Jumlah nilai kepentingan <span class="num">' + fmt(jml, 1) + '</span>; bobot = nilai ÷ jumlah.' : '<span style="color:#c0392b">Semua nilai nol: isi minimal satu parameter.</span>';
   H = hitung(bobot);
   if (lapDesa) lapDesa.setStyle(gayaDesa);
   legenda(); tabelBanding();
@@ -535,7 +549,7 @@ var TUR = [
   { s: '#kpi', tab: 'ikhtisar', j: 'Indikator cakupan', t: 'Empat indikator utama mengikuti skenario yang dipilih. Pada skenario longsor, nilai kondisi normal ditampilkan sebagai pembanding.' },
   { s: '#grafik-kec', tab: 'ikhtisar', j: 'Perbandingan antarkecamatan', t: 'Rerata waktu tempuh ke RS PONEK per kecamatan. Klik batang untuk memperbesar peta ke kecamatan tersebut dan membuka ringkasannya.' },
   { s: '.tab button[data-t="desa"]', j: 'Profil desa', t: 'Tab Desa memuat pencarian, profil akses, komposisi skor terhadap median kabupaten, dan sepuluh desa dengan indeks tertinggi.' },
-  { s: '#slider', tab: 'bobot', j: 'Bobot parameter', t: 'Geser bobot keempat parameter atau pilih skema bawaan. Warna desa, peringkat, dan korelasi Spearman terhadap skema AHP diperbarui seketika.' },
+  { s: '#slider', tab: 'bobot', j: 'Bobot parameter', t: 'Atur nilai kepentingan setiap parameter dengan penggeser atau kotak angka; hanya parameter yang diubah yang bergerak. Bobot ternormalisasi, warna desa, peringkat, dan korelasi Spearman terhadap skema AHP diperbarui seketika.' },
   { s: '#tema', tab: 'lapisan', j: 'Tema raster 30 m', t: 'Tampilkan permukaan waktu tempuh, tambahan waktu, bahaya longsor, atau kelas indeks hasil pemodelan di QGIS.' },
   { s: '#tbl-banding', tab: 'lapisan', j: 'Pembanding geser', t: 'Belah peta menjadi kondisi normal dan skenario longsor, lalu geser pegangan di tengah untuk membandingkan keduanya pada lokasi yang sama.' },
   { s: '.leaflet-marker-icon', j: 'Kartu fasilitas', t: 'Klik simbol puskesmas atau rumah sakit untuk membuka kartu fasilitas berisi foto, atribut, dan kinerja model.' },

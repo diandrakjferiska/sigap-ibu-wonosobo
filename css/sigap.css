@@ -385,3 +385,16 @@ details.tanya p{margin:0 0 16px;color:var(--teks-2)}
 #legenda.tutup .lj{margin-bottom:0}
 #lipat-leg{font-family:var(--mono);font-size:15px;line-height:1;padding:0 2px}
 @media (max-width:900px){#kepala .merek .t2{display:none}#koordinat{display:none}#legenda{max-width:200px;font-size:11.5px}}
+
+/* bobot parameter */
+.komposisi{display:flex;height:12px;border-radius:3px;overflow:hidden;border:1px solid var(--garis);margin:4px 0 4px}
+.komposisi span{display:block;height:100%;transition:width .15s}
+.komp-leg{font-size:11.5px;color:var(--abu);margin-bottom:6px}
+.bobot-b{padding:10px 0 8px;border-bottom:1px solid var(--garis-2)}
+.bobot-b .bar1{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--teks)}
+.bobot-b .tt-w{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.bobot-b input[type=number]{width:70px;height:28px;border:1px solid var(--garis);border-radius:4px;padding:0 6px;font-family:var(--mono);font-size:12.5px;text-align:right;color:var(--navy-900)}
+.bobot-b input[type=number]:focus{outline:2px solid var(--biru-100);border-color:var(--biru)}
+.bobot-b input[type=range]{width:100%;accent-color:var(--navy-800);margin:6px 0 2px}
+.bobot-b .efektif{font-size:11.5px;color:var(--abu)}
+.bobot-b .efektif b{color:var(--navy-900);font-weight:500}
