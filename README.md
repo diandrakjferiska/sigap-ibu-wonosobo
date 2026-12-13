@@ -8,7 +8,7 @@ Situs: https://sigap-ibu-wonosobo.vercel.app
 
 - Pengolahan: QGIS 3.40 LTR dan GRASS GIS (*r.cost*)
 - Peta web: dikembangkan dari ekspor qgis2web (Leaflet) dengan grafik Plotly; huruf Public Sans, Source Serif 4, dan IBM Plex Mono (SIL Open Font License)
-- Data: RBI 1:25.000 dan DEMNAS (BIG), indeks bahaya longsor InaRISK (BNPB), WorldPop 2023, lokasi PONED/PONEK Dinas Kesehatan Provinsi Jawa Tengah; peta dasar © Esri, © OpenStreetMap contributors, © CARTO
+- Data: RBI 1:25.000 dan DEMNAS (BIG), indeks bahaya longsor InaRISK (BNPB), WorldPop 2023, lokasi PONED/PONEK Dinas Kesehatan Provinsi Jawa Tengah; peta dasar © Esri, © OpenStreetMap contributors
 
 Disusun oleh Diandra Keisya Jihan Feriska (26/589498/PTK/17376), Program Studi Magister Teknik Geomatika, Departemen Teknik Geodesi, Fakultas Teknik, Universitas Gadjah Mada, 2026.
 

@@ -153,7 +153,7 @@ var LEGENDA = {
 };
 var DASAR = [
   { id: 'citra', nama: 'Citra satelit', ket: 'Esri World Imagery', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', atr: 'Citra © Esri, Maxar, Earthstar Geographics' },
-  { id: 'carto', nama: 'Peta terang', ket: 'CARTO Positron', url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', atr: '© OpenStreetMap contributors © CARTO' },
+  { id: 'abu', nama: 'Peta abu-abu', ket: 'Esri World Light Gray Canvas', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', atr: 'Peta dasar © Esri, HERE, Garmin, © OpenStreetMap contributors', maxNative: 16 },
   { id: 'osm', nama: 'OpenStreetMap', ket: 'Peta jalan standar', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', atr: '© OpenStreetMap contributors' }
 ];
 var dasarAktif = 'citra';
@@ -173,7 +173,7 @@ function initPeta() {
   [['tema', 350], ['kiri', 351], ['kanan', 352], ['desa', 400], ['batas', 430], ['jalan', 440], ['fas', 620]].forEach(function (p) { map.createPane(p[0]).style.zIndex = p[1]; });
   map.getPane('kiri').style.pointerEvents = 'none'; map.getPane('kanan').style.pointerEvents = 'none'; map.getPane('tema').style.pointerEvents = 'none';
 
-  DASAR.forEach(function (d) { dasar[d.id] = L.tileLayer(d.url, { attribution: d.atr, maxZoom: 19, crossOrigin: true }); });
+  DASAR.forEach(function (d) { dasar[d.id] = L.tileLayer(d.url, { attribution: d.atr, maxZoom: 19, maxNativeZoom: d.maxNative || 19, crossOrigin: true }); });
   dasar[dasarAktif].addTo(map);
 
   var R = { waktu_n: 'waktu_normal', waktu_l: 'waktu_longsor', tambah: 'tambahan_waktu', bahaya: 'bahaya_longsor', kelas: 'kelas_prioritas' };

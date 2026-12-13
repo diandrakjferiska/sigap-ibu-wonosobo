@@ -186,7 +186,7 @@
       <div><h5>Data</h5>RBI 1:25.000 dan DEMNAS (BIG); indeks bahaya longsor InaRISK (BNPB); WorldPop 2023; data fasilitas Dinas Kesehatan Provinsi Jawa Tengah.</div>
       <div><h5>Tautan</h5><a href="#metodologi">Metodologi</a><br><a href="#panduan">Panduan &amp; FAQ</a><br><a href="https://github.com/diandrakjferiska/sigap-ibu-wonosobo" target="_blank" rel="noopener">Repositori GitHub</a></div>
     </div>
-    <div class="bawah"><div class="wadah"><span>© 2026 Diandra Keisya Jihan Feriska</span><span>Peta dasar © Esri, © OpenStreetMap contributors, © CARTO</span></div></div>
+    <div class="bawah"><div class="wadah"><span>© 2026 Diandra Keisya Jihan Feriska</span><span>Peta dasar © Esri, © OpenStreetMap contributors</span></div></div>
   </footer>
 </main>
 
@@ -345,7 +345,7 @@
         <caption><b>Tabel 2.</b> Data penelitian</caption>
         <thead><tr><th>Data</th><th>Sumber</th><th>Format dan resolusi</th><th>Kegunaan</th></tr></thead>
         <tbody>
-          <tr><td>Rupa Bumi Indonesia 1:25.000 (jalan, batas administrasi, badan air), tujuh kabupaten</td><td>Badan Informasi Geospasial (2022)</td><td>File geodatabase, vektor</td><td>Jaringan jalan, batas desa, penghalang badan air</td></tr>
+          <tr><td>Rupa Bumi Indonesia 1:25.000 (jalan, batas administrasi, badan air), tujuh kabupaten</td><td>Badan Informasi Geospasial</td><td>File geodatabase, vektor</td><td>Jaringan jalan, batas desa, penghalang badan air</td></tr>
           <tr><td>DEMNAS (7 lembar)</td><td>Badan Informasi Geospasial</td><td>GeoTIFF, 0,27 detik busur</td><td>Lereng, <i>hillshade</i>, kecepatan jalan kaki</td></tr>
           <tr><td>Indeks bahaya tanah longsor</td><td>InaRISK, BNPB</td><td>GeoTIFF, 30 m, indeks 0–1</td><td>Skenario penutupan jalan dan parameter bahaya</td></tr>
           <tr><td>WorldPop Age and Sex Structures 2023 (R2024B), perempuan 15–49 tahun</td><td>WorldPop (Pezzulo dkk., 2017)</td><td>GeoTIFF, 100 m</td><td>Sebaran WUS</td></tr>
@@ -379,7 +379,7 @@
       </ul>
 
       <h2 id="met-4"><span class="n">4</span>Analisis <i>terrain</i> dan kecepatan jalan kaki</h2>
-      <p>Tujuh lembar DEMNAS digabung dengan <i>Build virtual raster</i>, lalu diresampling ke grid 30 m dengan <i>Warp (reproject)</i> metode rerata. Celah seluas 3,0 km² di tepi timur laut <i>buffer</i> diisi dengan <i>Fill NoData</i> (GDAL). Kemiringan lereng dihitung dalam derajat dengan <i>Slope</i> lalu diubah menjadi persen (100 · tan θ) dengan <i>Raster calculator</i>. Kecepatan jalan kaki V (km/jam) dihitung dengan fungsi Tobler (Tobler, 1993):</p>
+      <p>Tujuh lembar DEMNAS digabung dengan <i>Build virtual raster</i>, lalu dicuplik ulang ke grid 30 m dengan <i>Warp (reproject)</i> metode rerata. Celah seluas 3,0 km² di tepi timur laut <i>buffer</i> diisi dengan <i>Fill NoData</i> (GDAL). Kemiringan lereng dihitung dalam derajat dengan <i>Slope</i> lalu diubah menjadi persen (100 · tan θ) dengan <i>Raster calculator</i>. Kecepatan jalan kaki V (km/jam) dihitung dengan fungsi Tobler (Tobler, 1993):</p>
       <div class="persamaan"><span>V = 6 · exp(−3,5 · |S + 0,05|)</span><span class="no">(1)</span></div>
       <p>dengan S adalah gradien lereng (S = s/100, s dalam persen). Karena raster lereng tidak memiliki arah dan <i>r.cost</i> bersifat isotropik, gradien diperlakukan selalu menanjak. Asumsi ini konservatif: kecepatan pada lahan datar 5,04 km/jam dan turun menjadi 2,1 km/jam pada lereng 25%.</p>
 
@@ -401,14 +401,14 @@
       <p>Sel badan air yang tidak dilalui jalan diberi friksi 9.999 menit sebagai penghalang. Waktu tempuh kumulatif dihitung dengan <i>r.cost</i> dari penyedia GRASS GIS, dengan seluruh fasilitas sebagai <i>Start points</i> dan opsi <i>Use the 'Knight's move'</i>; keluaran <i>Cost allocation map</i> dipakai untuk menentukan wilayah layanan. Pemodelan diulang dengan titik awal hanya RS PONEK.</p>
 
       <h2 id="met-6"><span class="n">6</span>Skenario penutupan jalan akibat longsor</h2>
-      <p>Indeks bahaya InaRISK yang bernilai NoData diisi nol lalu diresampling bilinear ke grid 30 m. Sel dengan indeks &gt; 0,666 dikelompokkan sebagai bahaya tinggi mengikuti pembagian kelas BNPB (Badan Nasional Penanggulangan Bencana, 2012). Sel jalan pada zona tersebut diberi friksi jalan kaki, sehingga ruasnya dianggap tertutup bagi kendaraan tetapi tetap dapat dilalui dengan berjalan kaki. Tambahan waktu dihitung dengan <i>Raster calculator</i> sebagai waktu skenario longsor dikurangi waktu normal.</p>
+      <p>Indeks bahaya InaRISK yang bernilai NoData diisi nol lalu dicuplik ulang ke grid 30 m dengan metode bilinear. Sel dengan indeks &gt; 0,666 dikelompokkan sebagai bahaya tinggi mengikuti pembagian kelas BNPB (Badan Nasional Penanggulangan Bencana, 2012). Sel jalan pada zona tersebut diberi friksi jalan kaki, sehingga ruasnya dianggap tertutup bagi kendaraan tetapi tetap dapat dilalui dengan berjalan kaki. Tambahan waktu dihitung dengan <i>Raster calculator</i> sebagai waktu skenario longsor dikurangi waktu normal.</p>
       <figure class="gambar"><img src="img/peta_waktu_longsor.jpg" alt="Peta waktu tempuh skenario longsor"><figcaption><b>Gambar 3.</b> Waktu tempuh ke PONED/PONEK terdekat pada skenario penutupan jalan akibat longsor.</figcaption></figure>
 
       <h2 id="met-7"><span class="n">7</span>Data perempuan usia subur</h2>
       <p>Tujuh raster WorldPop perempuan kelompok umur 15–19 hingga 45–49 tahun dipotong (<i>Clip raster by mask layer</i>) dan dijumlahkan (<i>Raster calculator</i>), lalu diubah menjadi titik (<i>Raster pixels to points</i>). Hasilnya 56.308 titik dengan total 229.478 WUS. Nilai waktu tempuh, fasilitas terdekat, dan indeks diambil ke setiap titik dengan <i>Sample raster values</i>. Sebanyak 355 titik (363 WUS atau 0,16%) yang jatuh pada sel badan air dikeluarkan, sehingga cakupan dihitung terhadap 229.114 WUS.</p>
 
       <h2 id="met-8"><span class="n">8</span>Reklasifikasi parameter</h2>
-      <p>Empat parameter direklasifikasi ke skor 1–5 dengan <i>Reclassify by table</i>; skor 5 berarti prioritas paling tinggi. Kepadatan WUS dihitung dalam jiwa per km², sedangkan kerapatan jalan dihitung dengan <i>Line density</i> berjari-jari 1 km. Batas kelas kedua parameter tersebut ditentukan dengan kuantil ke-20, 40, 60, dan 80 dari sel bernilai lebih dari nol. Opsi <i>Range boundaries</i> diatur <span class="kbd">min &lt;= value &lt; max</span>.</p>
+      <p>Empat parameter direklasifikasi ke skor 1–5 dengan <i>Reclassify by table</i>; skor 5 berarti prioritas paling tinggi. Kepadatan WUS dihitung dalam jiwa per km², sedangkan kerapatan jalan dihitung dengan <i>Line density</i> berjari-jari 1 km. Batas kelas kedua parameter tersebut ditentukan dengan kuantil ke-20, 40, 60, dan 80 dari sel bernilai lebih dari nol, yang diperoleh dari mode <i>Quantile</i> pada simbologi <i>Singleband pseudocolor</i>. Opsi <i>Range boundaries</i> diatur <span class="kbd">min &lt;= value &lt; max</span>.</p>
       <table class="akad">
         <caption><b>Tabel 5.</b> Kelas skor parameter</caption>
         <thead><tr><th>Parameter</th><th class="c">Skor 1</th><th class="c">Skor 2</th><th class="c">Skor 3</th><th class="c">Skor 4</th><th class="c">Skor 5</th></tr></thead>
@@ -419,7 +419,7 @@
           <tr><td style="font-family:var(--sans)">Kerapatan jalan (km/km²)</td><td class="c">≥ 3,31</td><td class="c">2,43–3,31</td><td class="c">1,75–2,43</td><td class="c">1,04–1,75</td><td class="c">&lt; 1,04</td></tr>
         </tbody>
       </table>
-      <div class="catatan">Rentang a–b berarti a ≤ nilai &lt; b. Sel tanpa WUS diberi skor 1, sedangkan sel tanpa jalan dalam radius 1 km diberi skor 5.</div>
+      <div class="catatan">Rentang a–b berarti a ≤ nilai &lt; b; batas kuantil dibulatkan. Sel tanpa WUS diberi skor 1, sedangkan sel tanpa jalan dalam radius 1 km diberi skor 5.</div>
 
       <h2 id="met-9"><span class="n">9</span>Pembobotan AHP</h2>
       <p>Bobot ditentukan dengan matriks perbandingan berpasangan AHP (Saaty, 2008). Waktu tempuh diberi kepentingan tertinggi karena merupakan ukuran langsung keterlambatan mencapai fasilitas, diikuti kepadatan WUS (jumlah penduduk terdampak), bahaya longsor (keandalan rute), dan kerapatan jalan (ketersediaan rute alternatif).</p>
