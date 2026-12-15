@@ -398,3 +398,53 @@ details.tanya p{margin:0 0 16px;color:var(--teks-2)}
 .bobot-b input[type=range]{width:100%;accent-color:var(--navy-800);margin:6px 0 2px}
 .bobot-b .efektif{font-size:11.5px;color:var(--abu)}
 .bobot-b .efektif b{color:var(--navy-900);font-weight:500}
+
+/* ponsel */
+.leaflet-popup.pf .leaflet-popup-content{width:auto!important;max-width:340px}
+@media (max-width:900px){
+  .halaman{-webkit-overflow-scrolling:touch}
+  table.akad{display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  table.akad caption{display:block;white-space:normal}
+  .isi-art table.akad td,.isi-art table.akad th{white-space:normal;min-width:90px}
+  .metadata th{width:120px}
+  .kaki .bawah .wadah{flex-direction:column;gap:4px}
+  .hero .wadah{padding-top:36px;padding-bottom:84px;gap:28px}
+  .pita{margin-top:-48px}
+  .seksi{padding:48px 0}
+  .h-sek{font-size:25px}
+  .temuan li{padding-left:40px;font-size:15px}
+  .kutip p{font-size:14.5px}
+  #panel .tab button{font-size:12.5px;padding:10px 2px 9px}
+  .isi-tab{padding:12px 14px 28px}
+  .kpi .v{font-size:19px}
+  .leaflet-control-scale{margin-bottom:6px!important}
+  .label-banding{font-size:11px;top:10px}
+  #lb-kiri{left:50px}
+  #tur-kartu{font-size:13.5px;padding:14px 14px 12px}
+  #tur-kartu h5{font-size:16.5px}
+  .pf-foto{height:140px}
+  .pf-kinerja .v{font-size:14px}
+}
+@media (max-width:600px){
+  .hero h1{font-size:28px}
+  .hero .sub{font-size:16px}
+  .hero p.lead{font-size:15px}
+  .hero .aksi .btn{flex:1;justify-content:center}
+  .penulis .a{font-size:11.5px}
+  .jendela .bar span:last-child{display:none}
+  .pita .v{font-size:24px}
+  .galeri{gap:10px}
+  .kf .fo{height:92px}
+  .kf .nm{font-size:13.5px}
+  .persamaan{font-size:15px;flex-direction:column;align-items:flex-start;gap:4px}
+  .kepala-art{padding:30px 0 26px}
+  .isi-art{font-size:15px}
+  .isi-art h2{font-size:21px}
+  #kepala{padding:0 14px}
+  #kepala .merek .t1{font-size:15.5px}
+}
+
+.persamaan .mat{flex:1;display:flex;justify-content:center;overflow-x:auto}
+.persamaan math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",serif;font-size:1.12em;color:var(--teks)}
+@media (max-width:900px){.panel-grafik .ph{flex-direction:column;align-items:flex-start;gap:8px}.persamaan{font-size:15px}.persamaan math{font-size:1em}}
+@media (max-width:600px){.persamaan{flex-direction:row;align-items:center}}

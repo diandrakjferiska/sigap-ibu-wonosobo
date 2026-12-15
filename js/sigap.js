@@ -97,10 +97,10 @@ function grafikKurva(jenis) {
     { x: K.menit, y: n, name: 'Kondisi normal', mode: 'lines', line: { color: NAVY, width: 2.6 }, hovertemplate: '%{x} menit: %{y:.1f}%<extra>Normal</extra>' },
     { x: K.menit, y: l, name: 'Skenario longsor', mode: 'lines', line: { color: MERAH, width: 2.6, dash: 'dash' }, fill: 'tonexty', fillcolor: 'rgba(192,57,43,.08)', hovertemplate: '%{x} menit: %{y:.1f}%<extra>Longsor</extra>' }
   ], {
-    margin: { l: 46, r: 12, t: 10, b: 44 }, font: FONT, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', shapes: shapes,
+    margin: { l: 46, r: 12, t: 10, b: 74 }, font: FONT, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', shapes: shapes,
     xaxis: { title: { text: 'Waktu tempuh (menit)', font: { size: 12 } }, range: [0, 180], dtick: 30, gridcolor: '#eef1f5', zeroline: false, linecolor: '#c9d1dc', ticks: 'outside', tickcolor: '#c9d1dc' },
     yaxis: { title: { text: 'WUS terjangkau (%)', font: { size: 12 } }, range: [0, 101], dtick: 20, gridcolor: '#eef1f5', zeroline: false, linecolor: '#c9d1dc', ticks: 'outside', tickcolor: '#c9d1dc' },
-    legend: { orientation: 'h', x: 1, xanchor: 'right', y: 0.08, bgcolor: 'rgba(255,255,255,.85)', font: { size: 12 } },
+    legend: { orientation: 'h', x: 0, xanchor: 'left', y: -0.2, yanchor: 'top', font: { size: 12 } },
     hovermode: 'x unified', separators: ',.'
   }, PLOT_CFG);
 }
@@ -211,7 +211,7 @@ function initPeta() {
     var p = f.properties, rs = p.jenis === 'PONEK';
     var m = L.marker([f.geometry.coordinates[1], f.geometry.coordinates[0]], { pane: 'fas', riseOnHover: true, icon: L.icon({ iconUrl: rs ? 'markers/sym_rs.svg' : 'markers/sym_pkm.svg', iconSize: rs ? [24, 24] : [20, 20], iconAnchor: rs ? [12, 12] : [10, 10], popupAnchor: [0, -10] }) });
     m.bindTooltip(esc(namaFas(p)), { direction: 'top', offset: [0, -10], className: 'tt' });
-    m.bindPopup(popupFas(p), { className: 'pf', maxWidth: 340, minWidth: 340, autoPanPaddingTopLeft: [20, 20], autoPanPaddingBottomRight: [20, 20] });
+    var lp = Math.min(340, window.innerWidth - 40); m.bindPopup(popupFas(p), { className: 'pf', maxWidth: lp, minWidth: lp, autoPanPaddingTopLeft: [20, 20], autoPanPaddingBottomRight: [20, 20] });
     m.addTo(lapFas); mFas[p.nama] = m;
   });
 
@@ -236,7 +236,7 @@ function initPeta() {
   $('#k-tur').addEventListener('click', mulaiTur);
   $('#k-panel').addEventListener('click', function () {
     var p = $('#panel'), t = p.style.display === 'none';
-    p.style.display = t ? 'flex' : 'none'; $('#peta').style.right = t ? '' : '0'; this.classList.toggle('on', !t);
+    p.style.display = t ? 'flex' : 'none'; $('#peta').style.right = t ? '' : '0'; $('#peta').style.bottom = t ? '' : '0'; this.classList.toggle('on', !t);
     setTimeout(function () { map.invalidateSize(); if (banding) aturPemisah(); }, 60);
   });
   map.on('move zoom resize', function () { if (banding) klip(); });
@@ -543,7 +543,7 @@ function pemisahDrag() {
 /* =============================================================== TUR */
 var TUR = [
   { j: 'Selamat datang di peta interaktif', t: 'Tur singkat ini memperkenalkan fitur utama peta. Gunakan tombol Selanjutnya atau tombol panah pada papan ketik; tekan Esc untuk keluar kapan saja.' },
-  { s: '#peta', j: 'Peta tematik', t: 'Secara bawaan, warna desa menunjukkan kelas indeks prioritas dengan bobot AHP. Arahkan kursor ke desa untuk melihat indeks dan peringkatnya, lalu klik untuk membuka profil desa.', pos: 'tengah' },
+  { s: '#peta', j: 'Peta tematik', t: 'Secara bawaan, warna desa menunjukkan kelas indeks prioritas dengan bobot AHP. Arahkan kursor (atau ketuk di ponsel) ke desa untuk melihat indeks dan peringkatnya, lalu klik untuk membuka profil desa.', pos: 'dalam' },
   { s: '#legenda', j: 'Legenda', t: 'Legenda menyesuaikan tema yang aktif, termasuk rentang indeks setiap kelas yang dihitung ulang ketika bobot berubah.' },
   { s: '#skenario', tab: 'ikhtisar', j: 'Skenario normal dan longsor', t: 'Beralih ke skenario longsor untuk melihat dampak penutupan ruas jalan di zona bahaya tinggi terhadap cakupan WUS.' },
   { s: '#kpi', tab: 'ikhtisar', j: 'Indikator cakupan', t: 'Empat indikator utama mengikuti skenario yang dipilih. Pada skenario longsor, nilai kondisi normal ditampilkan sebagai pembanding.' },
@@ -579,11 +579,12 @@ function posisiTur() {
   var vw = window.innerWidth, vh = window.innerHeight, kw = Math.min(340, vw - 24), kh = k.offsetHeight;
   if (!el || !el.getBoundingClientRect().width) { lub.style.display = 'none'; $('#tur-blok').style.background = 'rgba(6,19,39,.66)'; k.style.left = (vw - kw) / 2 + 'px'; k.style.top = Math.max(80, (vh - kh) / 2) + 'px'; return; }
   $('#tur-blok').style.background = 'transparent';
-  var r = el.getBoundingClientRect(), p = 6;
-  if (s.pos === 'tengah') r = { left: r.left + r.width * 0.2, top: r.top + r.height * 0.18, width: r.width * 0.6, height: r.height * 0.6 };
+  if (el.closest('#panel') && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+  var r = el.getBoundingClientRect(), p = s.pos === 'dalam' ? -3 : 6;
   lub.style.display = 'block'; lub.style.left = (r.left - p) + 'px'; lub.style.top = (r.top - p) + 'px'; lub.style.width = (r.width + 2 * p) + 'px'; lub.style.height = (r.height + 2 * p) + 'px';
   var x, y;
-  if (r.left - kw - 22 > 8) { x = r.left - kw - 22; y = r.top; }
+  if (s.pos === 'dalam') { x = r.left + 18; y = r.top + 18; if (vw < 700) { x = (vw - kw) / 2; y = r.top + r.height - kh - 14; } }
+  else if (r.left - kw - 22 > 8) { x = r.left - kw - 22; y = r.top; }
   else if (r.left + r.width + kw + 22 < vw - 8) { x = r.left + r.width + 22; y = r.top; }
   else { x = r.left + r.width / 2 - kw / 2; y = r.top + r.height + 18; if (y + kh > vh - 8) y = r.top - kh - 18; }
   x = Math.max(8, Math.min(vw - kw - 8, x)); y = Math.max(70, Math.min(vh - kh - 8, y));

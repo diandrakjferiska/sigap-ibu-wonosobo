@@ -121,7 +121,7 @@
           <div><h4>Kurva cakupan WUS menurut waktu tempuh</h4></div>
           <div class="segmen" id="seg-kurva"><button class="on" data-k="w">Fasilitas terdekat</button><button data-k="k">RS PONEK</button></div>
         </div>
-        <div id="grafik-kurva" style="height:330px"></div>
+        <div id="grafik-kurva" style="height:360px"></div>
         <div class="cap">Persentase kumulatif dari 229.114 WUS. Garis putus-putus menandai ambang 30, 60, dan 120 menit. Sumber: hasil model <i>r.cost</i>, penelitian ini.</div>
       </div>
     </div>
@@ -184,7 +184,7 @@
     <div class="wadah">
       <div class="lg"><img src="img/logo_ugm.png" alt=""><div><h5 style="margin-bottom:6px">SIGAP Ibu Wonosobo</h5>Proyek akhir Praktikum Sistem Informasi Geospasial, Program Studi Magister Teknik Geomatika, Departemen Teknik Geodesi, Fakultas Teknik, Universitas Gadjah Mada.</div></div>
       <div><h5>Data</h5>RBI 1:25.000 dan DEMNAS (BIG); indeks bahaya longsor InaRISK (BNPB); WorldPop 2023; data fasilitas Dinas Kesehatan Provinsi Jawa Tengah.</div>
-      <div><h5>Tautan</h5><a href="#metodologi">Metodologi</a><br><a href="#panduan">Panduan &amp; FAQ</a><br><a href="https://github.com/diandrakjferiska/sigap-ibu-wonosobo" target="_blank" rel="noopener">Repositori GitHub</a></div>
+      <div><h5>Tautan</h5><a href="#metodologi">Metodologi</a><br><a href="#panduan">Panduan &amp; FAQ</a><br><a href="https://github.com/diandrakjferiska/sigap-ibu-wonosobo" target="_blank" rel="noopener">Repositori GitHub</a><br><a href="https://github.com/diandrakjferiska/sigap-ibu-wonosobo/tree/main/data_penelitian" target="_blank" rel="noopener">Data hasil olahan</a></div>
     </div>
     <div class="bawah"><div class="wadah"><span>© 2026 Diandra Keisya Jihan Feriska</span><span>Peta dasar © Esri, © OpenStreetMap contributors</span></div></div>
   </footer>
@@ -380,7 +380,7 @@
 
       <h2 id="met-4"><span class="n">4</span>Analisis <i>terrain</i> dan kecepatan jalan kaki</h2>
       <p>Tujuh lembar DEMNAS digabung dengan <i>Build virtual raster</i>, lalu dicuplik ulang ke grid 30 m dengan <i>Warp (reproject)</i> metode rerata. Celah seluas 3,0 km² di tepi timur laut <i>buffer</i> diisi dengan <i>Fill NoData</i> (GDAL). Kemiringan lereng dihitung dalam derajat dengan <i>Slope</i> lalu diubah menjadi persen (100 · tan θ) dengan <i>Raster calculator</i>. Kecepatan jalan kaki V (km/jam) dihitung dengan fungsi Tobler (Tobler, 1993):</p>
-      <div class="persamaan"><span>V = 6 · exp(−3,5 · |S + 0,05|)</span><span class="no">(1)</span></div>
+      <div class="persamaan"><span class="mat"><math display="block"><mi>V</mi><mo>=</mo><mn>6</mn><mo>·</mo><mi>exp</mi><mspace width="0.17em"/><mo lspace="0" rspace="0" stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3,5</mn><mo>·</mo><mo lspace="0" rspace="0" stretchy="false">|</mo><mi>S</mi><mo>+</mo><mn>0,05</mn><mo lspace="0" rspace="0" stretchy="false">|</mo><mo lspace="0" rspace="0" stretchy="false">)</mo></math></span><span class="no">(1)</span></div>
       <p>dengan S adalah gradien lereng (S = s/100, s dalam persen). Karena raster lereng tidak memiliki arah dan <i>r.cost</i> bersifat isotropik, gradien diperlakukan selalu menanjak. Asumsi ini konservatif: kecepatan pada lahan datar 5,04 km/jam dan turun menjadi 2,1 km/jam pada lereng 25%.</p>
 
       <h2 id="met-5"><span class="n">5</span>Permukaan friksi dan waktu tempuh</h2>
@@ -397,7 +397,8 @@
       </table>
       <div class="catatan">Kecepatan mengacu pada kecepatan rencana paling rendah sistem jaringan jalan primer dalam PP No. 34 Tahun 2006 Pasal 13–16.</div>
       <p>Ruas jalan per kelas dirasterisasi dengan <i>Rasterize (vector to raster)</i> dengan nilai awal 0, NoData −9999, dan parameter tambahan <span class="kbd">-at</span> pada <i>Additional command-line parameters</i>, lalu digabung dengan nilai maksimum. Sel lain memakai kecepatan Tobler dengan batas bawah 0,1 km/jam. Friksi setiap sel adalah waktu untuk melintasi 30 m:</p>
-      <div class="persamaan"><span>F = 60 · d / V = 1,8 / V &nbsp;(menit per sel; d = 0,03 km)</span><span class="no">(2)</span></div>
+      <div class="persamaan"><span class="mat"><math display="block"><mi>F</mi><mo>=</mo><mfrac><mrow><mn>60</mn><mi>d</mi></mrow><mrow><mi>V</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1,8</mn></mrow><mrow><mi>V</mi></mrow></mfrac></math></span><span class="no">(2)</span></div>
+      <p>dengan <i>F</i> dalam menit per sel, <i>d</i> = 0,03 km adalah lebar sel, dan <i>V</i> adalah kecepatan pada sel tersebut (km/jam).</p>
       <p>Sel badan air yang tidak dilalui jalan diberi friksi 9.999 menit sebagai penghalang. Waktu tempuh kumulatif dihitung dengan <i>r.cost</i> dari penyedia GRASS GIS, dengan seluruh fasilitas sebagai <i>Start points</i> dan opsi <i>Use the 'Knight's move'</i>; keluaran <i>Cost allocation map</i> dipakai untuk menentukan wilayah layanan. Pemodelan diulang dengan titik awal hanya RS PONEK.</p>
 
       <h2 id="met-6"><span class="n">6</span>Skenario penutupan jalan akibat longsor</h2>
@@ -433,17 +434,18 @@
           <tr><td style="font-family:var(--sans)">Kerapatan jalan</td><td class="c">1/5</td><td class="c">1/3</td><td class="c">1/2</td><td class="c">1</td><td class="r"><b>0,088</b></td></tr>
         </tbody>
       </table>
-      <div class="persamaan"><span>CI = (λ<sub>maks</sub> − n) / (n − 1); &nbsp; CR = CI / RI</span><span class="no">(3)</span></div>
+      <div class="persamaan"><span class="mat"><math display="block"><mtext>CI</mtext><mo>=</mo><mfrac><mrow><msub><mi>λ</mi><mtext>maks</mtext></msub><mo>−</mo><mi>n</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><mtext>CR</mtext><mo>=</mo><mfrac><mrow><mtext>CI</mtext></mrow><mrow><mtext>RI</mtext></mrow></mfrac></math></span><span class="no">(3)</span></div>
       <p>Diperoleh λ<sub>maks</sub> = 4,015; CI = 0,005; RI (n = 4) = 0,90; dan CR = 0,005 (&lt; 0,10), sehingga matriks dinyatakan konsisten.</p>
 
       <h2 id="met-10"><span class="n">10</span><i>Weighted overlay</i> dan indeks prioritas</h2>
-      <div class="persamaan"><span>IP = 0,483·S<sub>waktu</sub> + 0,272·S<sub>WUS</sub> + 0,157·S<sub>longsor</sub> + 0,088·S<sub>jalan</sub></span><span class="no">(4)</span></div>
+      <div class="persamaan"><span class="mat"><math display="block"><mtext>IP</mtext><mo>=</mo><mn>0,483</mn><msub><mi>S</mi><mtext>waktu</mtext></msub><mo>+</mo><mn>0,272</mn><msub><mi>S</mi><mtext>WUS</mtext></msub><mo>+</mo><mn>0,157</mn><msub><mi>S</mi><mtext>longsor</mtext></msub><mo>+</mo><mn>0,088</mn><msub><mi>S</mi><mtext>jalan</mtext></msub></math></span><span class="no">(4)</span></div>
       <p>Raster indeks prioritas (IP) dihitung dengan <i>Raster calculator</i> dan dibagi menjadi lima kelas interval sama dari nilai minimum hingga maksimum. Indeks berkisar 1,00–4,18 dengan rerata 2,03.</p>
 
       <h2 id="met-11"><span class="n">11</span>Agregasi desa dan uji sensitivitas</h2>
       <p>Rerata indeks dan skor setiap parameter per desa dihitung dengan <i>Zonal statistics</i>. Untuk ringkasan berbasis penduduk, kode desa ditautkan ke setiap titik WUS dengan <i>Join attributes by location</i>, hasil kali WUS dan waktu tempuh dihitung dengan <i>Field calculator</i>, lalu keduanya dijumlahkan per desa dengan <i>Statistics by categories</i>. Pada peta cetak, indeks desa dikelompokkan menjadi lima kelas dengan <i>Natural Breaks</i> (Jenks).</p>
       <p>Uji sensitivitas memakai dua skema pembanding, yaitu bobot sama rata (0,25 untuk setiap parameter) dan bobot yang diadaptasi dari Anggraini dan Pratama (2025): waktu tempuh 0,329, kepadatan WUS 0,139, bahaya longsor 0,368, dan kerapatan jalan 0,164. Kemiripan peringkat diukur dengan korelasi peringkat Spearman:</p>
-      <div class="persamaan"><span>ρ = 1 − 6Σd² / (n(n² − 1)); &nbsp; n = 265 desa</span><span class="no">(5)</span></div>
+      <div class="persamaan"><span class="mat"><math display="block"><mi>ρ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>6</mn><mstyle displaystyle="true"><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover></mstyle><msubsup><mi>d</mi><mi>i</mi><mn>2</mn></msubsup></mrow><mrow><mi>n</mi><mo lspace="0" rspace="0" stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo lspace="0" rspace="0" stretchy="false">)</mo></mrow></mfrac></math></span><span class="no">(5)</span></div>
+      <p>dengan <i>d</i><sub>i</sub> adalah selisih peringkat desa ke-<i>i</i> pada dua skema dan <i>n</i> = 265 desa.</p>
       <table class="akad">
         <caption><b>Tabel 7.</b> Hasil uji sensitivitas terhadap skema AHP</caption>
         <thead><tr><th>Skema pembanding</th><th class="r">Spearman ρ</th><th class="r">Desa tetap di 20 besar</th></tr></thead>
