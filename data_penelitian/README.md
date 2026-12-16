@@ -8,7 +8,8 @@ Folder ini berisi data hasil olahan yang digunakan dalam paper dan peta web SIGA
 data_penelitian/
 ├── vektor/sigap_ibu_wonosobo.gpkg   GeoPackage, enam lapisan
 ├── raster/                          GeoTIFF 30 m, enam berkas
-└── tabel/                           CSV ringkasan, lima berkas
+├── tabel/                           CSV ringkasan, lima berkas
+└── model/                           model Graphical Modeler QGIS (.model3)
 ```
 
 ## Sistem koordinat
@@ -100,6 +101,12 @@ Waktu tempuh dihitung dengan *r.cost* (gerak *knight's move*) di atas permukaan 
 | `jalan_rawan_per_kelas.csv` | Panjang total jalan, panjang jalan di zona bahaya tinggi, dan persentasenya menurut kelas jalan |
 
 Berkas CSV disimpan dengan pengodean UTF-8 dan pemisah koma; tanda desimal memakai titik.
+
+## Model (`model/`)
+
+`model_sigap_ibu_wonosobo.model3` adalah model *Graphical Modeler* QGIS 3.40 yang merangkai tahapan utama pengolahan: kemiringan lereng dan kecepatan Tobler, rasterisasi jalan menurut kelas, permukaan friksi normal dan longsor, waktu tempuh kumulatif *r.cost*, reklasifikasi empat parameter, dan *weighted overlay* berbobot AHP. Masukannya adalah DEM 30 m, lapisan jalan dengan kolom `kec_kmj`, badan air, raster indeks bahaya longsor 30 m, titik fasilitas, dan raster kepadatan WUS. Keluarannya adalah friksi normal, waktu tempuh normal dan longsor, tambahan waktu tempuh, serta indeks prioritas.
+
+Untuk membukanya, pilih *Processing > Graphical Modeler*, lalu *Open Model*. Model juga dapat ditambahkan ke *Processing Toolbox* melalui *Models > Add Model to Toolbox*. Batas kelas kuantil kepadatan WUS dan kerapatan jalan sudah tertulis di dalam model sesuai hasil penelitian.
 
 ## Membuka data di QGIS
 
