@@ -5,6 +5,7 @@
 Halaman: Beranda (ringkasan temuan, kurva cakupan interaktif, galeri fasilitas), Peta Interaktif (skenario normal dan longsor, tema raster 30 m, pembanding geser, profil desa, kartu fasilitas berfoto, bobot AHP yang dapat diubah, unduhan CSV, tur fitur), Tentang, Metodologi, serta Panduan dan FAQ.
 
 Situs: https://sigap-ibu-wonosobo.vercel.app
+Video presentasi: https://youtu.be/rYu4wtAbOcw
 
 - Pengolahan: QGIS 3.40 LTR dan GRASS GIS (*r.cost*)
 - Peta web: dikembangkan dari ekspor qgis2web (Leaflet) dengan grafik Plotly; huruf Public Sans, Source Serif 4, dan IBM Plex Mono (SIL Open Font License)
